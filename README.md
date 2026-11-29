@@ -4,22 +4,19 @@ DeepSeek manuscript generation and natural narration use each visitor’s own AP
 
 English–Mandarin consecutive interpreting practice. Use the Studio to choose a direction, topic and duration. The training plan and completed assessments are stored in the current browser.
 
-**公开训练网站 / Share with friends:** [打开 Relay](https://superlative-parfait-1e35c2.netlify.app/)
+**公开训练网站 / Share with friends:** [打开 Relay](https://relay-interpreting-studio.vercel.app/)
 
-## 用户要求：每次更新同步三处
+## 发布与分享
 
-从 2026-11-13 起，每次修改网站并验证后，都需要同时更新：
+正式网站：https://relay-interpreting-studio.vercel.app/
 
-1. Netlify 正式网站：https://superlative-parfait-1e35c2.netlify.app/ （保留现有项目和网址）。
-2. Sites 正式网站：https://aussy-interpret-studio.aussy0828.chatgpt.site/ （保留现有项目和公开权限）。
-3. GitHub 公开源码仓库：https://github.com/Ossie-w/relay-interpreting-studio （源码、相关测试和维护说明一起提交推送）。
+2026-11-29 起弃用 Netlify。仓库已移除旧 Netlify 字幕函数和分享入口。每次修改先本地预览，经用户明确要求发布后再部署 Vercel；Git 自动部署已关闭。GitHub 保存源码与版本历史。
 
-两处网站应发布同一份测试通过的 `dist` 内容。逐项核实发布结果与 GitHub 推送结果；任何一处失败都要明确告知用户该处仍停留的版本及原因，不得把部分成功称为全部同步。按用户最新要求保持仓库公开；不另建 GitHub Pages。后续发布先处理尚未完成的同步。
+原 Sites 地址仍为旧版本。本轮最新数字练习与历史 ZIP 导入/导出已在 Vercel 上线。大陆及香港的实际网络可达性需当地用户验证。
 
-当前发布记录见 [发布与排练说明](SHARING-AND-REHEARSAL.md)。两处公开网站使用相同 dist，GitHub 已按用户最新要求改为公开。
+更换网址后记录不会自动迁移。在有备份功能的原网站历史页导出 ZIP，再到新网站导入。
 
-请分享上面的 `netlify.app` 地址。原 Sites 地址也已同步 November 13 的更新。GitHub 仓库已按项目所有者最新要求公开，朋友可以查看源码和提交历史，并通过本 README 中的链接进入网站。公开访问不授予直接写入权限。不要分享本地 `127.0.0.1`、编辑器预览或 GitHub 仓库链接来代替网站。2026-11-12 已重新应用 Sites 公开权限，并在未登录的全新 Chrome 会话中验证网站返回 HTTP 200、无需登录。
-
+当前发布记录见 [发布与排练说明](SHARING-AND-REHEARSAL.md)。
 ## 2026-11-12：双向切换与生成恢复
 
 - 每个方向分别保存当天练习；旧单条缓存会迁移。切换到已有练习立即恢复相应稿件和播放语言；没有缓存时显示当前方向的生成入口。刷新保留最近选择的方向。
@@ -31,7 +28,7 @@ English–Mandarin consecutive interpreting practice. Use the Studio to choose a
 
 ## 从这个版本继续开发
 
-这是 Relay 英汉交替传译训练平台的课程项目。线上网站同时维护 Netlify 和 Sites 两个入口，GitHub 用来保存源码和版本历史。首次备份的标签是 `checkpoint-01`。[打开训练平台](https://superlative-parfait-1e35c2.netlify.app/)
+这是 Relay 英汉交替传译训练平台的课程项目。正式网站使用 Vercel，Sites 保留为旧入口，GitHub 用来保存源码和版本历史。首次备份的标签是 `checkpoint-01`。[打开训练平台](https://relay-interpreting-studio.vercel.app/)
 
 在已登录 GitHub 的电脑上，运行以下命令即可取得完整项目并启动本地网站：
 

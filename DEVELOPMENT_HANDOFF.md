@@ -7,7 +7,7 @@
 - Public site: https://aussy-interpret-studio.aussy0828.chatgpt.site/
 - Sites project: `appgprj_6aed8286052081919ce9796d8916d296`.
 - Buildless static application in `dist`, hosting manifest `.openai/hosting.json`.
-- Do NOT deploy Netlify until user explicitly requests the formal release. Ordinary authorized updates previously synchronized Sites and GitHub; this branch is experimental, do not publish it automatically without establishing release intent.
+- Netlify is retired as of 2026-11-29. Do not deploy to it. Production: https://relay-interpreting-studio.vercel.app/ . Deploy Vercel manually only after explicit release instruction. Ordinary authorized updates previously synchronized Sites and GitHub; this branch is experimental, do not publish it automatically without establishing release intent.
 - Preserve all existing features. Current styling: pale blue, indigo, white, restrained bright yellow.
 
 ## User workflow

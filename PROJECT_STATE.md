@@ -2,6 +2,12 @@
 
 更新日期：2026-11-29（Asia/Shanghai）。每次开发收尾更新本文件。
 
+## 当前发布结果（覆盖下方旧记录）
+- 2026-11-29：Vercel 已发布应用 b631034，正式网址 https://relay-interpreting-studio.vercel.app/ 。部署 dpl_AFGsa2cHh3EnyQVbNh4zmCg1ghzk，状态 READY。
+- 匿名 HTTP 检查首页、numbers.js、backup.js 均 200，无登录跳转；本机通过代理检查，不代表大陆所有网络可达。未调用真实 AI。
+- 用户明确弃用 Netlify：删除无前端调用的 netlify/functions/video-captions.mjs，移除 README 旧入口及部署指引。未删除 Netlify 账号或托管项目。
+- 当前 main；本轮配置及文档同步 GitHub。Sites 仍为 bb7e267，Netlify 未发布。以后仍本地优先，明确发布才部署。
+
 ## 最新工作约定
 - 2026-11-29 最新发布目标：用户指定 Vercel，Netlify 不部署。应用提交 b631034 已成功推送 GitHub main；尚未部署到 Vercel（等待用户 GitHub 注册/官方设备授权）。CLI 68.0.0 已准备。vercel.json 指向 dist、关闭 Git 自动部署；.vercelignore 限制上传范围、.gitignore 排除 .vercel 和环境密钥文件。大陆实际可达性未验证，不保证 vercel.app 域名稳定可达。
 - 本地历史页新增 ZIP 导入/导出（backup.js，vendor/jszip.min.js 及许可证）。明确白名单存储项：历史、计划、方向、每日练习、视频草稿；历史关联 IndexedDB 录音随包导出，不含未保存录音及 API Key。重复跳过、冲突另存副本、已有草稿与设置不覆盖，导入后手动刷新。隔离 Chrome 环境验证导出下载、导入、音频字节、密钥字段排除、重复跳过通过；截图 `../backup-preview.png`。250MB 文件/解压限制、10MB 清单限制。未发布未推送；全部应用修改仍本地未提交。

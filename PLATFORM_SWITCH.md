@@ -5,7 +5,7 @@
 请继续开发 Relay 口译训练网站。
 项目目录：C:/Users/Aussy/Documents/ChatGPT/FINAL Project 2/lingua-studio
 开发分支：codex/deepseek-next
-先阅读 AGENTS.md、PROJECT_STATE.md、DEVELOPMENT_HANDOFF.md，检查 Git 分支、状态、最近提交和未提交差异。不要假设你拥有此前聊天记忆。简要说明目前完成了什么、哪些仍未验证，然后根据我下一条需求继续。保留现有功能和所有未提交修改。不要读取或输出 API 密钥。未经明确发布指示，不合并 main、不发布网站；Netlify 继续暂停更新。
+先阅读 AGENTS.md、PROJECT_STATE.md、DEVELOPMENT_HANDOFF.md，检查 Git 分支、状态、最近提交和未提交差异。不要假设你拥有此前聊天记忆。简要说明目前完成了什么、哪些仍未验证，然后根据我下一条需求继续。保留现有功能和所有未提交修改。不要读取或输出 API 密钥。未经明确发布指示，不合并 main、不发布网站；Netlify 已弃用，正式网站使用 Vercel。
 
 本次需要继续的任务：[在此填写需求]
 
