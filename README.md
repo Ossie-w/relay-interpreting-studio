@@ -12,7 +12,7 @@ English–Mandarin consecutive interpreting practice. Use the Studio to choose a
 
 2026-11-29 起弃用 Netlify。仓库已移除旧 Netlify 字幕函数和分享入口。每次修改先本地预览，经用户明确要求发布后再部署 Vercel；Git 自动部署已关闭。GitHub 保存源码与版本历史。
 
-原 Sites 地址仍为旧版本。本轮最新数字练习与历史 ZIP 导入/导出已在 Vercel 上线。大陆及香港的实际网络可达性需当地用户验证。
+Sites 同步入口：https://aussy-interpret-studio.aussy0828.chatgpt.site/ 。最新数字练习与历史 ZIP 导入/导出已在 Vercel 和 Sites 上线。大陆及香港的实际网络可达性需当地用户验证。
 
 更换网址后记录不会自动迁移。在有备份功能的原网站历史页导出 ZIP，再到新网站导入。
 
@@ -28,7 +28,7 @@ English–Mandarin consecutive interpreting practice. Use the Studio to choose a
 
 ## 从这个版本继续开发
 
-这是 Relay 英汉交替传译训练平台的课程项目。正式网站使用 Vercel，Sites 保留为旧入口，GitHub 用来保存源码和版本历史。首次备份的标签是 `checkpoint-01`。[打开训练平台](https://relay-interpreting-studio.vercel.app/)
+这是 Relay 英汉交替传译训练平台的课程项目。正式网站使用 Vercel，Sites 同步提供预览入口，GitHub 用来保存源码和版本历史。首次备份的标签是 `checkpoint-01`。[打开训练平台](https://relay-interpreting-studio.vercel.app/)
 
 在已登录 GitHub 的电脑上，运行以下命令即可取得完整项目并启动本地网站：
 

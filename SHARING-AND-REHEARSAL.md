@@ -4,7 +4,7 @@
 
 2026-11-29 部署成功。首页和数字练习、备份模块匿名请求均 200。应用版本 b631034。本机使用代理验证，国内实际访问需当地朋友测试。
 
-Netlify 已弃用；仓库移除旧字幕函数和分享链接。没有删除 Netlify 账号或旧托管项目。Sites 仍是旧版本，本轮未发布。
+Netlify 已弃用；仓库移除旧字幕函数和分享链接。没有删除 Netlify 账号或旧托管项目。Sites 已同步第 42 版：https://aussy-interpret-studio.aussy0828.chatgpt.site/ ，部署状态 succeeded。
 
 后续先本地调试，明确要求发布再手动部署 Vercel。Git 自动部署关闭。
 

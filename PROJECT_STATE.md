@@ -3,6 +3,7 @@
 更新日期：2026-11-29（Asia/Shanghai）。每次开发收尾更新本文件。
 
 ## 当前发布结果（覆盖下方旧记录）
+- Sites 已按用户本轮明确要求发布第 42 版，源码 8355dcb8125abf252c2c746b2c140ff4682cc1bb；部署 appgdep_6b0c470241788191b6a17932daacec93 succeeded。网址 https://aussy-interpret-studio.aussy0828.chatgpt.site/ ，公开权限保留；应用文件与 Vercel 同版。Netlify 停用。
 - 2026-11-29：Vercel 已发布应用 b631034，正式网址 https://relay-interpreting-studio.vercel.app/ 。部署 dpl_AFGsa2cHh3EnyQVbNh4zmCg1ghzk，状态 READY。
 - 匿名 HTTP 检查首页、numbers.js、backup.js 均 200，无登录跳转；本机通过代理检查，不代表大陆所有网络可达。未调用真实 AI。
 - 用户明确弃用 Netlify：删除无前端调用的 netlify/functions/video-captions.mjs，移除 README 旧入口及部署指引。未删除 Netlify 账号或托管项目。
