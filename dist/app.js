@@ -1,3 +1,4 @@
+import {mountBackup} from './backup.js';
 import {setupInsights} from './learning.js';
 import {grade,renderAssessment} from './assessment-report.js';
 import {storeAttemptAudio,loadAttemptAudio} from "./attempt-audio.js";
@@ -84,14 +85,15 @@ function planView(){
  $("planForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),days=f.getAll("days").map(Number),themes=f.getAll("topics");if(!days.length||!themes.length)return notice("Choose at least one day and one topic.");const next={days,topics:themes,minutes:Number(f.get("minutes")),direction:f.get("direction")};try{write("plan",next);plan=next;dir=plan.direction;topic=plan.topics[0];controls();dashboard();notice("Daily plan saved.")}catch{notice("Browser storage unavailable. Your plan could not be saved.")}};
 }
 function historyView(){ $("history").innerHTML=`<article class="card"><h2>Your attempts</h2><p class="secondary block">${records.length?"Saved on this browser.":"Your completed practice will appear here."}</p>${records.map(row).join("")}</article><article class="card"><h2>Prepared examples</h2><button id="offlineExercise" class="block">Open offline practice</button><p class="secondary block">Prepared assessments for the same speech. Choose a direction to compare outcomes.</p><select id="examplesDir" aria-label="Example direction"><option value="en">English → Mandarin</option><option value="zh">Mandarin → English</option></select><div id="samples"></div></article>`;
+ mountBackup($("history"));
  setupInsights(records);
  $("offlineExercise").onclick=()=>{if(discard()){location.hash="#studio";newSession(demoSpeech($("examplesDir").value))}};
  const draw=()=>$("samples").innerHTML=["faithful","number","omission"].map((v,i)=>{const r=example($("examplesDir").value,v);return row({...r,title:["Faithful paraphrase","Changed number","Omitted idea"][i]})}).join("");$("examplesDir").onchange=draw;draw()}
 function route(){
- const route=["studio","plan","history","video"].includes(location.hash.slice(1))?location.hash.slice(1):"studio";
- for(const name of ["studio","plan","history","video"])$(name).hidden=name!==route;
+ const route=["studio","plan","history","video","numbers"].includes(location.hash.slice(1))?location.hash.slice(1):"studio";
+ for(const name of ["studio","plan","history","video","numbers"])$(name).hidden=name!==route;
  document.querySelectorAll("nav a").forEach(a=>{a.classList.toggle("active",a.hash==="#"+route);if(a.classList.contains("active"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- $("title").textContent={studio:"Practice studio",video:"YouTube 视频长交传",plan:"Training plan",history:"Practice history"}[route];
+ $("title").textContent={numbers:"数字听辨与换算",studio:"Practice studio",video:"YouTube 视频长交传",plan:"Training plan",history:"Practice history"}[route];
  records=read("history",[]);if(route==="plan")planView();if(route==="history")historyView();dashboard();
 }
 window.addEventListener("hashchange",()=>{if(recorder && recorder.state!=="inactive")finishRecording();stopSpeech();route()});

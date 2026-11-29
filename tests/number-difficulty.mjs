@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';import {generateNumber,waitForVoice} from '../dist/number-language.js';
+for(let d=3;d<=10;d++)for(let i=0;i<40;i++){assert.equal(generateNumber(String(d),'easy')%10**(d-1),0);assert.equal(generateNumber(String(d),'medium')%10**(d-Math.min(3,d)),0);assert.equal(generateNumber(String(d),'hard')%10,0);assert.notEqual(generateNumber(String(d),'expert')%10,0)}
+const synth=new EventTarget();let voices=[];synth.getVoices=()=>voices;const result=waitForVoice(synth,'en',200);setTimeout(()=>{voices=[{lang:'en-US'}];synth.dispatchEvent(new Event('voiceschanged'))},10);assert.equal((await result).lang,'en-US');assert.equal(await waitForVoice(synth,'zh',10),undefined);console.log('Difficulty and asynchronous voice loading passed');

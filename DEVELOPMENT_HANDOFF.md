@@ -1,6 +1,7 @@
 # Relay development handoff — 2026-11-27
 
 ## Checkout and release
+- Latest user instruction (2026-11-29): local-first updates. Save changes locally and provide a running localhost preview for user debugging. Publish any public site only after explicit release instruction. Check deployment triggers before any GitHub push; backup authorization is not deployment authorization.
 - Development branch: `codex/deepseek-next`, based on `fe2cf85114123c4e4061ce57f222c2440a5d355e`.
 - Repository: https://github.com/Ossie-w/relay-interpreting-studio
 - Public site: https://aussy-interpret-studio.aussy0828.chatgpt.site/
