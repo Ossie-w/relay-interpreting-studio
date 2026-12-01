@@ -63,7 +63,7 @@ legend,label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
 
 textarea,select,input[type="number"],input[type="url"],input[type="password"]{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff;color:var(--ink);min-height:40px}
 textarea{resize:vertical;line-height:1.6}
-select,#difficulty{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235b7186' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:38px}
+select,#difficulty{appearance:auto;-webkit-appearance:auto;background:#fff;padding-right:12px}
 .action{background:var(--coral);border-color:var(--coral);color:#fff}
 .action:hover:not(:disabled){background:var(--coral-hover);border-color:var(--coral-hover)}
 .wide{width:100%}
