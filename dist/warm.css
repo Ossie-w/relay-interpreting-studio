@@ -1972,3 +1972,75 @@ body.day .mode-switch i::after {
   background: var(--green);
   color: #0a120c;
 }
+
+/* No sidebar: use a top navigation bar */
+.drawer,
+.drawer-overlay {
+  display: none !important;
+}
+
+body {
+  padding-left: 0;
+}
+
+.mobilebar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: 64px;
+  padding: 0 20px;
+  background: var(--paper);
+  border-bottom: 2px solid var(--line);
+}
+
+.mobilebar .hamburger {
+  display: none;
+}
+
+.topnav {
+  display: flex;
+  gap: 6px;
+  margin-left: 18px;
+}
+
+.topnav a {
+  font-family: var(--font-display);
+  font-size: 10px;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+.topnav a.active {
+  background: var(--accent);
+  color: #0a120c;
+}
+
+.top-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.heading,
+.heading .date {
+  position: relative;
+  z-index: 50;
+}
+
+.heading .date {
+  color: var(--ink-2);
+}
+
+.appmain::after {
+  opacity: 0.45;
+}
+
+.garden {
+  left: 20px;
+}
