@@ -1,4 +1,5 @@
 import {loadAttemptAudio,storeAttemptAudio} from './attempt-audio.js';
+const t=(k)=>window.relayT?window.relayT(k):k;
 const keys=['relay-history','relay-plan','relay-direction','relay-daily','relay-daily-en','relay-daily-zh','relay-video-draft-v1'];
 async function zipper(){if(!window.JSZip)await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='./vendor/jszip.min.js';s.onload=resolve;s.onerror=()=>reject(Error('无法加载备份工具'));document.head.append(s)});return window.JSZip}
 function clean(value){return JSON.parse(JSON.stringify(value,(key,v)=>/api.?key|token|authorization|password|secret/i.test(key)?undefined:v))}
@@ -30,10 +31,11 @@ export async function importBackup(file){
  return {added:added.length,skipped,conflicts};
 }
 export function mountBackup(host){
- const section=document.createElement('article');section.className='card';section.innerHTML='<h2>备份与迁移</h2><p>将练习、评分、文稿、笔记、对话及已保存录音打包到 ZIP，在另一浏览器导入。不包含 API Key 或尚未保存的录音。备份包含私人练习内容，请妥善保管。</p><button data-export>导出备份 ZIP</button> <label>导入备份 <input data-import type="file" accept=".zip"></label><p>相同记录跳过；同编号但内容不同的记录保留为导入副本。当前已有设置和视频草稿不覆盖。</p><p data-status role="status"></p><button data-refresh hidden>刷新并读取导入内容</button>';
- host.prepend(section);const out=section.querySelector('[data-status]'),button=section.querySelector('[data-export]'),input=section.querySelector('[data-import]');let busy=false;
- const run=async fn=>{if(busy)return;busy=true;button.disabled=input.disabled=true;out.textContent='正在处理，请保持页面打开…';try{await fn()}catch(e){out.textContent=e.message}finally{busy=false;button.disabled=input.disabled=false}};
- button.onclick=()=>run(async()=>{const {blob,missing}=await exportBackup(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Relay-backup-'+new Date().toISOString().slice(0,10)+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);out.textContent='备份已生成。'+(missing.length?'有 '+missing.length+' 条记录的录音已无法从本浏览器读取，其文字仍已备份。':'')});
+ const section=document.createElement('article');section.className='card';section.innerHTML='<h2 data-i18n="backup.title">备份与迁移</h2><p data-i18n="backup.desc">将练习、评分、文稿、笔记、对话及已保存录音打包到 ZIP，在另一浏览器导入。不包含 API Key 或尚未保存的录音。备份包含私人练习内容，请妥善保管。</p><button data-export data-i18n="backup.export">导出备份 ZIP</button> <label data-i18n="backup.import">导入备份 <input data-import type="file" accept=".zip"></label><p data-i18n="backup.rules">相同记录跳过；同编号但内容不同的记录保留为导入副本。当前已有设置和视频草稿不覆盖。</p><p data-status role="status"></p><button data-refresh hidden>刷新并读取导入内容</button>';
+ const sync=()=>section.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(el.childElementCount===0){el.textContent=t(k)}else{const tn=[...el.childNodes].find(n=>n.nodeType===3);if(tn)tn.nodeValue=t(k)}});
+ sync();host.prepend(section);const out=section.querySelector('[data-status]'),button=section.querySelector('[data-export]'),input=section.querySelector('[data-import]');let busy=false;
+ const run=async fn=>{if(busy)return;busy=true;button.disabled=input.disabled=true;out.textContent=t('backup.processing');try{await fn()}catch(e){out.textContent=e.message}finally{busy=false;button.disabled=input.disabled=false}};
+ button.onclick=()=>run(async()=>{const {blob,missing}=await exportBackup(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Relay-backup-'+new Date().toISOString().slice(0,10)+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);out.textContent=t('backup.done')+(missing.length?' '+missing.length+' '+t('backup.missingAudio'):'')});
  input.onchange=()=>{const file=input.files[0];if(!file)return;run(async()=>{const r=await importBackup(file);out.textContent='已导入 '+r.added+' 条，跳过 '+r.skipped+' 条相同记录，保留 '+r.conflicts+' 个冲突副本。刷新前请先保存其他页面正在进行的练习。';section.querySelector('[data-refresh]').hidden=false}).finally(()=>input.value='')};
  section.querySelector('[data-refresh]').onclick=()=>location.reload();
 }
