@@ -12,6 +12,8 @@
 
 ## 最新本地视觉改动
 - 2026-12-01：加入 Persona 式可折叠抽屉（76/264px，状态存 relay-drawer-open）、Bento 总览首页（默认 #home）、移动端汉堡抽屉、中英切换（relay-lang）和右侧滑出评分面板。路由加入 home，详情由 dialog 样式改为侧滑面板；新增样式在 dist/warm.css，逻辑在 dist/app.js，壳层在 dist/index.html。验证：1440/900/600/390 无横向溢出，六入口路由正常；readiness.mjs 已同步 #studio 起始页并重新通过。未提交未发布。
+## Ink Editorial 视觉重建（本地）
+- 2026-12-01：在分支 visual/ink-editorial 上完成 Ink Editorial 重做。令牌改为浅石灰画布、墨色、靛蓝强调；Instrument Serif 标题 + Inter 正文，字体已本地打包到 dist/fonts。侧栏 active 改为细靛蓝斜切条，收起只显示图标；Bento 卡片统一白底发丝线，大卡为墨色；评分详情保持右侧滑出。验证 1440/1024/768/390 无横向溢出，readiness.mjs 通过。仅本地，未提交未发布。
 ## 最新工作约定
 - 2026-11-29 最新发布目标：用户指定 Vercel，Netlify 不部署。应用提交 b631034 已成功推送 GitHub main；尚未部署到 Vercel（等待用户 GitHub 注册/官方设备授权）。CLI 68.0.0 已准备。vercel.json 指向 dist、关闭 Git 自动部署；.vercelignore 限制上传范围、.gitignore 排除 .vercel 和环境密钥文件。大陆实际可达性未验证，不保证 vercel.app 域名稳定可达。
 - 本地历史页新增 ZIP 导入/导出（backup.js，vendor/jszip.min.js 及许可证）。明确白名单存储项：历史、计划、方向、每日练习、视频草稿；历史关联 IndexedDB 录音随包导出，不含未保存录音及 API Key。重复跳过、冲突另存副本、已有草稿与设置不覆盖，导入后手动刷新。隔离 Chrome 环境验证导出下载、导入、音频字节、密钥字段排除、重复跳过通过；截图 `../backup-preview.png`。250MB 文件/解压限制、10MB 清单限制。未发布未推送；全部应用修改仍本地未提交。

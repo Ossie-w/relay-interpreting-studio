@@ -1464,3 +1464,311 @@ dialog::backdrop {
     grid-column: span 1;
   }
 }
+
+/* Ink Editorial overrides */
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('./fonts/instrumentserif.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('./fonts/inter-400.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('./fonts/inter-600.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('./fonts/inter-700.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --canvas: #f6f5f1;
+  --paper: #ffffff;
+  --white: #ffffff;
+  --ink: #141419;
+  --muted: #63656d;
+  --accent: #2440d8;
+  --accent-hover: #1732a8;
+  --focus: #2440d8;
+  --sun: #ffd23e;
+  --coral: #c7461f;
+  --green: #1d8a5c;
+  --sky: #e9edff;
+  --rose: #f7e9e6;
+  --mint: #e6f3ec;
+  --soft: #f1f0ed;
+  --line: #e4e3de;
+  --tint: #e9edff;
+  --font: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-display: 'Instrument Serif', 'Georgia', 'Times New Roman', serif;
+  --radius: 12px;
+  --slant: 8px;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+.heading h1,
+.herocopy h2,
+.card h2,
+.cardheading h2,
+.asidetitle h2,
+.bento-card strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.eyebrow,
+.onair,
+.kicker,
+.bento-kicker {
+  letter-spacing: 0.03em;
+  text-transform: none;
+}
+
+.hero {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+  border-radius: 16px;
+}
+
+.herocopy h2 {
+  color: var(--white);
+}
+
+.herocopy p {
+  color: #d7d8de;
+}
+
+.hero .demo {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
+}
+
+.hero .demo:hover {
+  background: #e8e8ea;
+  border-color: #e8e8ea;
+  color: var(--ink);
+}
+
+.waves {
+  opacity: 0.14;
+  filter: none;
+}
+
+.onair {
+  color: #a9b2e8;
+}
+
+.onair i {
+  background: var(--accent);
+}
+
+.brandicon {
+  background: var(--accent);
+  color: var(--white);
+}
+
+.branddot {
+  color: var(--accent);
+}
+
+.top nav a,
+.drawer-link {
+  border-radius: 0 10px 10px 0;
+  clip-path: none;
+}
+
+.drawer-link.active {
+  background: var(--sky);
+  color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.drawer-link:hover {
+  background: var(--soft);
+  color: var(--accent);
+}
+
+.langtrack {
+  background: var(--accent);
+}
+
+.langswitch.zh .lang-zh,
+.langswitch:not(.zh) .lang-en {
+  color: var(--accent);
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+.cardheading h2,
+.card h2 {
+  font-size: 24px;
+}
+
+.tile,
+.symbol,
+.row .mini {
+  background: var(--soft);
+  color: var(--accent);
+  border-radius: 8px;
+}
+
+aside > .card:first-child,
+aside > .card:nth-child(2) {
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+.seg {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.seg button {
+  border-radius: 8px;
+}
+
+.seg button[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--accent);
+  border-color: var(--line);
+}
+
+.chips button {
+  background: var(--paper);
+  color: var(--muted);
+  border-color: var(--line);
+  border-radius: 999px;
+}
+
+.chips button:hover:not(:disabled) {
+  background: var(--soft);
+  color: var(--accent);
+}
+
+.chips button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--white);
+  border-color: var(--accent);
+}
+
+textarea,
+select,
+input[type='number'],
+input[type='url'],
+input[type='password'] {
+  border-radius: 8px;
+}
+
+select,
+#difficulty {
+  border-radius: 10px;
+}
+
+.duration output {
+  background: var(--soft);
+}
+
+.progress i,
+.week .today b {
+  background: var(--accent);
+}
+
+.week .today b {
+  color: var(--white);
+}
+
+.goalnum,
+.score {
+  font-variant-numeric: tabular-nums;
+}
+
+.bento {
+  gap: 14px;
+}
+
+.bento-card,
+.bento-card:nth-child(3),
+.bento-card:nth-child(4),
+.bento-card:nth-child(5) {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  clip-path: none;
+  border-radius: 12px;
+}
+
+.bento-primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+  clip-path: none;
+  border-radius: 12px;
+}
+
+.bento-primary p {
+  color: #d7d8de;
+}
+
+.bento-primary svg {
+  color: var(--sun);
+}
+
+.bento-goal {
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+.bento-cta {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+main > section:not([hidden]) {
+  animation: ink-route 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes ink-route {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
