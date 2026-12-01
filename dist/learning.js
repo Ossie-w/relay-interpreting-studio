@@ -12,9 +12,9 @@ export async function ask(request,instruction,input,model="deepseek-v4-flash"){
 }
 export function videoID(value){
  const url=new URL(value);
- if(!['https:','http:'].includes(url.protocol))throw Error('请输入 YouTube 视频链接。');
+ if(!['https:','http:'].includes(url.protocol))throw Error(t('video.youtubeLink'));
  const id=url.hostname==='youtu.be'?url.pathname.slice(1):['youtube.com','www.youtube.com','m.youtube.com'].includes(url.hostname)?(url.pathname==='/watch'?url.searchParams.get('v'):/^\/(?:shorts|embed|live)\/([^/]+)/.exec(url.pathname)?.[1]):'';
- if(!/^[\w-]{11}$/.test(id||''))throw Error('请输入包含视频编号的 YouTube 链接。');
+ if(!/^[\w-]{11}$/.test(id||''))throw Error(t('video.youtubeId'));
  return id;
 }
 export function cleanTranscript(input){
@@ -73,7 +73,7 @@ export async function translateBatch(request,parts,dir,model){
   }
   if(previous===parts.length)return pairs;
  }
- throw Error('译文编号不完整，请重试当前段。');
+ throw Error(t('video.translateMissing'));
 }
 export function setupVideo(settings,open){
  const button=el('startVideo'),status=el('videoStatus');
@@ -84,31 +84,31 @@ export function setupVideo(settings,open){
    const {dir,model}=settings();
    const raw=el('captions').value;const cues=parseSubtitles(raw);
    const source=cues.length?subtitleText(cues):cleanTranscript(raw);
-   if(!source)throw Error('请先粘贴文稿或导入字幕。');
-   if(!source.trim())throw Error('未检测到语音。');
-   if(source.length>100000)throw Error('请选取十万字符以内的一段演讲。');
+   if(!source)throw Error(t('video.needSource'));
+   if(!source.trim())throw Error(t('video.noSpeech'));
+   if(source.length>100000)throw Error(t('video.tooLong'));
    if(!pending||pending.raw!==raw||pending.dir!==dir||pending.model!==model){
     pending={raw,source,dir,model,timed:!!cues.length,batches:cues.length?cueBatches(cues):transcriptBatches(source,dir),pairs:[],next:0};
    }
    const job=pending;
-   await withDeepSeek('整理字幕并翻译',async request=>{
+   await withDeepSeek(t('api.segmentTranslate'),async request=>{
     while(job.next<job.batches.length){
-     status.textContent='正在断句翻译 · 第 '+(job.next+1)+' / '+job.batches.length+' 段';
+     status.textContent=t('video.segmenting').replace('{current}',job.next+1).replace('{total}',job.batches.length);
      try{job.pairs.push(...await (job.timed?translateCues(ask,request,job.batches[job.next],dir,model):translateBatch(request,job.batches[job.next],dir,model)))}
-     catch(e){throw Error('第 '+(job.next+1)+' 段：'+e.message+' 已完成的段落保留在此页。')}
+     catch(e){throw Error(t('video.segmentError').replace('{n}',job.next+1).replace('{msg}',e.message))}
      job.next++;
     }
    });
    const pairs=job.pairs;
    const ideas=pairs.map(p=>p.source);
    const target=Math.max(1,Math.round(dir==='en'?source.split(/\s+/).length/2.55:source.length/4));
-   if(await open({dir,topic:'Video practice',mode:'YouTube',model,pairs,ideas,source:ideas.join('\n\n'),target,title:ideas[0].slice(0,85)})){status.textContent='视频练习已打开。';pending=null}
+   if(await open({dir,topic:'Video practice',mode:'YouTube',model,pairs,ideas,source:ideas.join('\n\n'),target,title:ideas[0].slice(0,85)})){status.textContent=t('video.opened');pending=null}
   }catch(error){status.textContent=error.message}finally{button.disabled=false}
  };
 }
 export function setupInsights(records){
  const recent=records.filter(r=>!r.fixture&&r.rubricVersion&&r.rows?.length).slice(0,10);
- const box=document.createElement('article');box.className='card';box.innerHTML='<h2 data-i18n="insights.title">个人练习反馈</h2><p></p><button data-i18n="insights.analyze">用 DeepSeek 分析近期记录</button><div id="insightResult" role="status"></div>';
+ const box=document.createElement('article');box.className='card';box.innerHTML='<h2>'+t('insights.title')+'</h2><p></p><button>'+t('insights.analyze')+'</button><div id="insightResult" role="status"></div>';
  el('history').prepend(box);const button=box.querySelector('button'),output=box.querySelector('#insightResult');
  box.querySelector('p').textContent=recent.length>=2?t('insights.ready').replace('{n}',recent.length):t('insights.empty');
  button.disabled=recent.length<2;
@@ -116,8 +116,8 @@ export function setupInsights(records){
   button.disabled=true;output.textContent=t('insights.working');
   try{
    const input=recent.map(r=>({date:r.date,dir:r.dir,level:r.difficulty,weakness:r.weakness,notes:r.rows.filter(x=>x.coverage<2||x.accuracy<2||x.vocabulary<2).slice(0,5).map(x=>x.reason)}));
-   const result=await withDeepSeek('分析近期练习',request=>ask(request,'Write a concise Chinese coaching note. Distinguish repeated versus one-off weaknesses with dates and direction as evidence. Describe improvement only if evidence supports it. Give one measurable exercise. Return {"feedback":"..."}',input));
-   if(typeof result.feedback!=='string'||!result.feedback.trim())throw Error('没有收到完整建议，请重试。');output.textContent=result.feedback;
+   const result=await withDeepSeek(t('api.insights'),request=>ask(request,t('insights.prompt'),input));
+   if(typeof result.feedback!=='string'||!result.feedback.trim())throw Error(t('insights.noResult'));output.textContent=result.feedback;
   }catch(error){output.textContent=error.message}finally{button.disabled=false}
  };
 }
