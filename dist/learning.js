@@ -2,6 +2,7 @@ import {parseSubtitles,subtitleText,cueBatches,translateCues} from './subtitles.
 import {withDeepSeek} from './deepseek-access.js';
 import {transcribeRecording} from './transcription.js?v=20261113c';
 
+const t=(k)=>window.relayT?window.relayT(k):k;
 const el=id=>document.getElementById(id);
 export async function ask(request,instruction,input,model="deepseek-v4-flash"){
  const response=await request('manuscript',{model,thinking:{type:'disabled'},response_format:{type:'json_object'},max_tokens:7000,messages:[
@@ -107,12 +108,12 @@ export function setupVideo(settings,open){
 }
 export function setupInsights(records){
  const recent=records.filter(r=>!r.fixture&&r.rubricVersion&&r.rows?.length).slice(0,10);
- const box=document.createElement('article');box.className='card';box.innerHTML='<h2>个人练习反馈</h2><p></p><button>用 DeepSeek 分析近期记录</button><div id="insightResult" role="status"></div>';
+ const box=document.createElement('article');box.className='card';box.innerHTML='<h2 data-i18n="insights.title">个人练习反馈</h2><p></p><button data-i18n="insights.analyze">用 DeepSeek 分析近期记录</button><div id="insightResult" role="status"></div>';
  el('history').prepend(box);const button=box.querySelector('button'),output=box.querySelector('#insightResult');
- box.querySelector('p').textContent=recent.length>=2?'将最近 '+recent.length+' 次评分的日期、方向、难度和反馈摘要发送给 DeepSeek，分析反复出现的问题。':'完成至少两次 AI 评分后可查看跨练习反馈。';
+ box.querySelector('p').textContent=recent.length>=2?t('insights.ready').replace('{n}',recent.length):t('insights.empty');
  button.disabled=recent.length<2;
  button.onclick=async()=>{
-  button.disabled=true;output.textContent='正在比较近期练习…';
+  button.disabled=true;output.textContent=t('insights.working');
   try{
    const input=recent.map(r=>({date:r.date,dir:r.dir,level:r.difficulty,weakness:r.weakness,notes:r.rows.filter(x=>x.coverage<2||x.accuracy<2||x.vocabulary<2).slice(0,5).map(x=>x.reason)}));
    const result=await withDeepSeek('分析近期练习',request=>ask(request,'Write a concise Chinese coaching note. Distinguish repeated versus one-off weaknesses with dates and direction as evidence. Describe improvement only if evidence supports it. Give one measurable exercise. Return {"feedback":"..."}',input));
