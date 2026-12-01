@@ -10,7 +10,7 @@ const browser=await chromium.launch({executablePath:process.env.EDGE_PATH,headle
 try{
  const page=await browser.newPage(),external=[];
  await page.route('**/*',r=>{if(!r.request().url().startsWith(origin)){external.push(r.request().url());return r.abort()}return r.continue()});
- await page.goto(origin);await page.waitForSelector('#topics button');
+ await page.goto(origin+'/#studio');await page.waitForSelector('#topics button');
  assert.equal(await page.locator('#generate').isEnabled(),true);assert.deepEqual(external,[]);
  await page.locator('#demo').click();
  assert.equal(await page.locator('#session').isVisible(),false);

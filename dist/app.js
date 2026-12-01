@@ -89,12 +89,44 @@ function historyView(){ $("history").innerHTML=`<article class="card"><h2>Your a
  setupInsights(records);
  $("offlineExercise").onclick=()=>{if(discard()){location.hash="#studio";newSession(demoSpeech($("examplesDir").value))}};
  const draw=()=>$("samples").innerHTML=["faithful","number","omission"].map((v,i)=>{const r=example($("examplesDir").value,v);return row({...r,title:["Faithful paraphrase","Changed number","Omitted idea"][i]})}).join("");$("examplesDir").onchange=draw;draw()}
+
+const I18N={en:{'nav.home':'Overview','nav.studio':'Studio','nav.video':'Video','nav.numbers':'Numbers','nav.plan':'Training plan','nav.history':'History','nav.check':'Device check','home.today':"TODAY'S PRACTICE",'home.start':'Start practice','home.video':'Long consecutive interpreting from a talk.','home.numbers':'Listen and convert large numbers.','home.plan':'Set your daily target and practice days.','home.history':'Review saved attempts and recordings.','home.goal':'DAILY GOAL'},zh:{'nav.home':'总览','nav.studio':'练习室','nav.video':'视频长交传','nav.numbers':'数字练习','nav.plan':'训练计划','nav.history':'历史记录','nav.check':'设备检查','home.today':'今日练习','home.start':'开始练习','home.video':'用演讲视频做长交传练习。','home.numbers':'听数字并完成单位换算。','home.plan':'设置每日目标和练习日。','home.history':'回看已保存的练习和录音。','home.goal':'每日目标'}};
+let uiLang=(localStorage.getItem('relay-lang')||'en')==='zh'?'zh':'en';
+function t(k){return I18N[uiLang][k]||I18N.en[k]||k}
+function applyLang(){document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});document.querySelectorAll('[data-i18n-label]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.i18nLabel))});if((location.hash.slice(1)||'home')==='home')homeView();}
+function setLang(l){uiLang=l;try{localStorage.setItem('relay-lang',l)}catch{};const sw=$('langSwitch');if(sw)sw.classList.toggle('zh',l==='zh');applyLang()}
+function ic(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'}
+function homeView(){
+ const root=$('homeBento');if(!root)return;
+ const saved=savedDaily(dir);
+ const seconds=records.filter(r=>localDate(new Date(r.date))===today()).reduce((n,r)=>n+(r.listenSeconds||0)+(r.recordSeconds||0),0);
+ const pct=Math.min(100,seconds/(Math.max(1,plan.minutes)*60)*100);
+ root.innerHTML=''
+  +'<a class="bento-card bento-primary" href="#studio"><span class="bento-kicker">'+esc(t('home.today'))+'</span><strong id="homeTodayTitle">'+esc(saved?.title||(uiLang==='zh'?'还没有今天的练习':'No practice yet'))+'</strong><p id="homeTodayMeta">'+esc(saved?directionName(saved.dir)+' · '+clock(saved.target):(uiLang==='zh'?'进入练习室开始':'Start in the studio'))+'</p><span class="bento-cta">'+esc(t('home.start'))+'</span></a>'
+  +'<a class="bento-card" href="#video">'+ic('M4 6h12v12H4zM16 10l5-3v10l-5-3z')+'<strong>'+esc(t('nav.video'))+'</strong><p>'+esc(t('home.video'))+'</p></a>'
+  +'<a class="bento-card" href="#numbers">'+ic('M7 4h4v4H7zM13 10h4v4h-4zM7 16h4v4H7z')+'<strong>'+esc(t('nav.numbers'))+'</strong><p>'+esc(t('home.numbers'))+'</p></a>'
+  +'<a class="bento-card" href="#plan">'+ic('M5 4h14v16H5zM8 8h8M8 12h8M8 16h5')+'<strong>'+esc(t('nav.plan'))+'</strong><p>'+esc(t('home.plan'))+'</p></a>'
+  +'<a class="bento-card" href="#history">'+ic('M12 7v5l3 2M5 3h14v18H5z')+'<strong>'+esc(t('nav.history'))+'</strong><p>'+esc(t('home.history'))+'</p></a>'
+  +'<div class="bento-card bento-goal"><span class="bento-kicker">'+esc(t('home.goal'))+'</span><div class="goalnum">'+Math.floor(seconds/60)+' <span>/ '+plan.minutes+' min</span></div><div class="progress"><i style="width:'+pct+'%"></i></div><p class="muted">'+esc(records.length?(uiLang==='zh'?'今天已记录':'Recorded today'):(uiLang==='zh'?'还没有记录':'No records yet'))+'</p></div>';
+}
+const drawer=$('drawer'),toggle=$('drawerToggle'),overlay=$('drawerOverlay'),hamburger=$('hamburger');
+function closeMobileDrawer(){document.body.classList.remove('mobile-drawer-open');if(overlay)overlay.hidden=true;if(hamburger)hamburger.setAttribute('aria-expanded','false')}
+function setDrawerOpen(open){document.body.classList.toggle('drawer-open',open);if(toggle)toggle.setAttribute('aria-expanded',String(open))}
+let drawerOpen=localStorage.getItem('relay-drawer-open')==='1';
+setDrawerOpen(drawerOpen);
+if(toggle)toggle.onclick=()=>{drawerOpen=!drawerOpen;setDrawerOpen(drawerOpen);try{localStorage.setItem('relay-drawer-open',drawerOpen?'1':'0')}catch{}};
+if(hamburger)hamburger.onclick=()=>{document.body.classList.add('mobile-drawer-open');if(overlay)overlay.hidden=false;hamburger.setAttribute('aria-expanded','true')};
+if(overlay)overlay.onclick=closeMobileDrawer;
+if($('langSwitch'))$('langSwitch').onclick=()=>setLang(uiLang==='zh'?'en':'zh');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.body.classList.contains('mobile-drawer-open'))closeMobileDrawer();if($('detail').open)$('detail').close()}});
+setLang(uiLang);
+
 function route(){
- const route=["studio","plan","history","video","numbers"].includes(location.hash.slice(1))?location.hash.slice(1):"studio";
- for(const name of ["studio","plan","history","video","numbers"])$(name).hidden=name!==route;
+ const route=["home","studio","plan","history","video","numbers"].includes(location.hash.slice(1))?location.hash.slice(1):"home";
+ for(const name of ["home","studio","plan","history","video","numbers"])$(name).hidden=name!==route;
  document.querySelectorAll("nav a").forEach(a=>{a.classList.toggle("active",a.hash==="#"+route);if(a.classList.contains("active"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- $("title").textContent={numbers:"数字听辨与换算",studio:"Practice studio",video:"YouTube 视频长交传",plan:"Training plan",history:"Practice history"}[route];
- records=read("history",[]);if(route==="plan")planView();if(route==="history")historyView();dashboard();
+ $("title").textContent={home:"What to practise today",numbers:"数字听辨与换算",studio:"Practice studio",video:"YouTube 视频长交传",plan:"Training plan",history:"Practice history"}[route];
+ records=read("history",[]);if(route==="home")homeView();if(route==="plan")planView();if(route==="history")historyView();dashboard();
 }
 window.addEventListener("hashchange",()=>{if(recorder && recorder.state!=="inactive")finishRecording();stopSpeech();route()});
 function showReport(r){if(r.rubricVersion&&Array.isArray(r.rows)){const report=$("report");report.innerHTML=renderAssessment(r);if(!$("detail").open)$("detail").showModal();return}if(!Array.isArray(r.rows))return showPending(r);$("report").innerHTML=`<small class="kicker">${r.fixture?"PREPARED CLASSROOM EXAMPLE":"SAVED PRACTICE"}</small><h2>${esc(r.title)}</h2><p class="meta">${esc(directionName(r.dir))} · ${esc(r.topic)}${r.difficulty?" · "+esc(r.difficulty):""}${r.date?" · "+esc(new Date(r.date).toLocaleString()):""}</p><div class="block"><div class="score">${r.score}%</div><b>${r.fixture?"Prepared meaning-accuracy example":"AI-estimated meaning accuracy"}</b><p>Accurate = 1 · Partial = ½ · Omitted or contradicted = 0</p></div><h3>Idea breakdown</h3>${r.rows.map((item,i)=>`<div class="verdict"><b>Idea ${i+1} · ${item.points}/1</b><p>${esc(item.source)}</p><p class="strong">${item.evidence?"“"+esc(item.evidence)+"”":"No matching passage"}</p><p>${esc(item.reason)}</p></div>`).join("")}<h3>Next exercise</h3><p>${esc(r.suggestion)}</p><details><summary>Manuscript and transcripts</summary><h3>Source manuscript</h3><p>${esc(r.source)}</p><h3>Original transcription</h3><p>${esc(r.original)||"Manually entered attempt"}</p><h3>Reviewed transcript</h3><p>${esc(r.transcript)}</p></details><p class="note">Target ${clock(r.target)} · Speech ${r.speechSeconds==null?"unmeasured":clock(r.speechSeconds)} · Recording ${r.recordSeconds==null?"—":clock(r.recordSeconds)}</p>`;if(!$("detail").open)$("detail").showModal();}
@@ -465,7 +497,7 @@ window.addEventListener("storage",e=>{if(e.key==="relay-history"){records=read("
 controls();route();
 
 // Opening the site must not start a multi-gigabyte download or lock the UI.
-if(!location.hash||location.hash==="#studio"){
+if(location.hash==="#studio"){
  const saved=savedDaily(dir);
  if(saved)newSession(saved,false);
  else{$("heroDescription").textContent="Choose Generate speech to prepare a fresh practice. Use your own DeepSeek key to generate a manuscript. You can check your device or try an included exercise first."}
