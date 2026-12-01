@@ -7,7 +7,7 @@
 :root{
   --canvas:#f3f8fd;--paper:#ffffff;--ink:#17324d;--muted:#5b7186;--line:#dfe9f2;
   --blue:#2e9bd6;--blue-soft:#e7f3fb;--coral:#ff6b5b;--coral-hover:#ed5747;--green:#2e9d6b;--green-soft:#e4f4ec;
-  --yellow:#f5c518;--focus:#2e9bd6;--white:#ffffff;
+  --focus:#2e9bd6;--white:#ffffff;
   --font:'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
   --font-display:'Nunito',var(--font);
   --radius:12px;--radius-pill:999px;
@@ -40,12 +40,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 .appmain{width:min(1080px,calc(100% - 48px));margin:24px auto 60px}
 .heading{display:flex;align-items:flex-end;justify-content:space-between;margin:18px 0 20px}
-.heading h1{font-family:var(--font-display);font-size:24px;margin:0;letter-spacing:-.4px}
+.heading h1{font-family:var(--font-display);font-size:20px;margin:0;letter-spacing:-.4px}
 .eyebrow,.kicker,.onair{font-size:12px;letter-spacing:.02em;color:var(--blue);font-weight:700;text-transform:none}
 .date{color:var(--muted);font-size:13px}
 
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:16px;box-shadow:0 1px 2px rgba(23,50,77,.04)}
-.card h2,.cardheading h2{font-family:var(--font-display);font-size:19px;margin:0}
+.card h2,.cardheading h2{font-family:var(--font-display);font-size:17px;margin:0}
 .cardheading{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .cardheading p,.card p.secondary,.hint,.note{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
 .tile,.symbol{display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);border-radius:9px}
@@ -74,7 +74,7 @@ select,#difficulty{appearance:auto;-webkit-appearance:auto;background:#fff;paddi
 .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:5px}
 .progress{height:8px;border-radius:8px;background:var(--blue-soft);overflow:hidden;margin:10px 0}
 .progress i{display:block;height:100%;background:var(--blue)}
-.goalnum{font-family:var(--font-display);font-size:28px;font-weight:800}
+.goalnum{font-family:var(--font-display);font-size:22px;font-weight:800}
 .goalnum span{font-size:14px;color:var(--muted);font-weight:600}
 .week{display:flex;justify-content:space-between;gap:4px;margin-top:14px}
 .week span{font-size:11px;color:var(--muted);text-align:center}
@@ -94,7 +94,7 @@ details{margin:14px 0}
 summary{cursor:pointer;color:var(--blue);font-weight:700;min-height:32px}
 details p{white-space:pre-line;margin:8px 0;color:var(--muted)}
 .verdict{background:var(--blue-soft);border-radius:9px;padding:10px 13px;margin:10px 0}
-.score{font-size:30px;font-weight:800;color:var(--blue)}
+.score{font-size:24px;font-weight:800;color:var(--blue)}
 .strong{color:var(--coral);font-weight:700}
 
 #notice:not(:empty){position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:9px;padding:11px 18px;max-width:min(90vw,600px);z-index:80}
@@ -107,7 +107,7 @@ details p{white-space:pre-line;margin:8px 0;color:var(--muted)}
 #numbers .controls{display:flex;flex-wrap:wrap;gap:12px 16px;margin:16px 0}
 #numbers .controls label{display:flex;flex-direction:column;gap:5px;font-size:13px}
 #numbers select{min-height:38px;padding:8px 32px 8px 10px}
-#numbers #numSource{font-size:24px;font-weight:800;min-height:36px;font-variant-numeric:tabular-nums}
+#numbers #numSource{font-size:20px;font-weight:800;min-height:32px;font-variant-numeric:tabular-nums}
 #numbers #numAnswer{width:100%;min-height:70px}
 
 dialog{position:fixed;top:0;right:0;bottom:0;left:auto;margin:0;width:min(560px,100%);max-width:100%;height:100%;max-height:none;border:0;border-left:1px solid var(--line);border-radius:0;background:#fff;padding:24px;transform:translateX(100%);transition:transform .26s ease}
