@@ -33,7 +33,7 @@ export function transcriptBatches(source,dir){
  const sentences=new Intl.Segmenter(dir,{granularity:'sentence'});
  const words=new Intl.Segmenter(dir,{granularity:'word'});
  const paragraphs=[];
- for(const block of source.split(/\n\s*\n/)){
+ for(const block of [source]){
   let current='';
   function add(fragment){
    const text=fragment.trim();if(!text)return;
@@ -63,13 +63,13 @@ export function transcriptBatches(source,dir){
 export async function translateBatch(request,parts,dir,model){
  const input={target:dir==='en'?'Mandarin':'English',parts:parts.map((text,i)=>({id:i+1,text}))};
  for(let pass=0;pass<2;pass++){
-  const instruction='Translate each numbered practice paragraph as natural, idiomatic spoken language suitable for a university interpreting demonstration. Read all paragraphs for context, resolve pronouns and consistent terminology, then translate each in its own row. Use fluent target-language syntax and natural transitions; avoid literal calques and translationese. Preserve tone, hedging, humour, numbers and substantive detail; do not summarize or embellish. Return exactly one row per input in order as JSON: {"pairs":[{"end":1,"translation":"..."}]}. The end field must equal the input id. Preserve every idea and figure in that paragraph; never move material between rows.';
+  const instruction='Group consecutive numbered fragments into coherent semantic paragraphs (normally 2-4 complete sentences around one idea). Input boundaries and line breaks are NOT paragraph boundaries. Never isolate a clause or a short sentence merely because it is a separate input. Translate each resulting paragraph as natural, idiomatic spoken language suitable for a university interpreting demonstration. Read all paragraphs for context, resolve pronouns and consistent terminology, then translate each semantic group in its own row. Use fluent target-language syntax and natural transitions; avoid literal calques and translationese. Preserve tone, hedging, humour, numbers and substantive detail; do not summarize or embellish. Return one row per semantic group in order as JSON: {"pairs":[{"end":1,"translation":"..."}]}. The end field is the last input id consumed by the group; groups must cover every input exactly once in order. Preserve every idea and figure in that paragraph; merge adjacent fragments whenever they belong to the same thought.';
   let result;
   try{result=await ask(request,instruction,input,model)}catch(e){if(pass===0&&e instanceof SyntaxError)continue;throw e}
   let previous=0;const pairs=[];
   for(const row of Array.isArray(result?.pairs)?result.pairs:[]){
-   if(!Number.isInteger(row?.end)||row.end!==previous+1||row.end>parts.length||typeof row.translation!=='string'||!row.translation.trim()){previous=-1;break}
-   pairs.push({source:parts.slice(previous,row.end).join('').trim(),translation:row.translation.trim()});previous=row.end;
+   if(!Number.isInteger(row?.end)||row.end<=previous||row.end>parts.length||typeof row.translation!=='string'||!row.translation.trim()){previous=-1;break}
+   pairs.push({source:parts.slice(previous,row.end).join(dir==='en'?' ':'').trim(),translation:row.translation.trim()});previous=row.end;
   }
   if(previous===parts.length)return pairs;
  }

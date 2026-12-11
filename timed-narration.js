@@ -1,7 +1,7 @@
 import {renderNarration,authorizeNarration} from "./trial-narration.js";
 import {audioFits,fitPCM,speechUnits} from "./timing.js";
 import {encodeWave} from "./recording.js";
-const CACHE="relay-deepseek-phrased-v3";
+const CACHE="relay-deepseek-sentences-v4";
 async function key(speech){
  const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify([speech.source,speech.dir,speech.target,speech.voice])));
  return new URL("/__relay_timed__/"+Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join(""),location.origin).href;

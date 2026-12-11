@@ -12,24 +12,7 @@ function phrases(text) {
   }
   if (parts.length) parts.at(-1).paragraphEnd=true;
  }
- return parts.flatMap(splitBreathGroups);
-}
-
-// Prefer grammatical boundaries, preserving decimals, grouped numbers and short lists.
-function splitBreathGroups(part) {
- const text=part.text;
- const length=s=>/[\u3400-\u9fff]/u.test(s)?Array.from(s.replace(/\s/g,'')).length/2:s.trim().split(/\s+/).length;
- if(length(text)<12)return [part];
- const edges=[...text.matchAll(/(?:[,;:]\s+|[，；：]|\s+[—–]\s+|\s+(?=(?:although|because|whereas|while|which means)\b))/gi)];
- const groups=[];
- let start=0;
- for(const edge of edges){
-  const end=edge.index+edge[0].length;
-  if(length(text.slice(start,end))<5||length(text.slice(end))<5)continue;
-  groups.push({text:text.slice(start,end).trim(),clause:true});start=end;
- }
- groups.push({...part,text:text.slice(start).trim()});
- return groups;
+ return parts;
 }
 
 function trimEdges(bytes) {
@@ -44,12 +27,8 @@ function trimEdges(bytes) {
 }
 
 export async function narrate(text,voice,target,call){
- const parts=[];
- for(const phrase of phrases(text)){
-  const last=parts.at(-1);
-  if(last&&!last.paragraphEnd&&last.text.length+phrase.text.length<420){last.text+=" "+phrase.text;last.paragraphEnd=phrase.paragraphEnd;last.clause=phrase.clause}
-  else parts.push({...phrase});
- }
+ // Preserve complete sentences across synthesis requests.
+ const parts=phrases(text);
  if(!parts.length||parts.length>150)throw Error('Invalid practice settings');
  const clips=new Array(parts.length);
  let next=0;
@@ -64,14 +43,11 @@ export async function narrate(text,voice,target,call){
  }
  const results=await Promise.allSettled(Array.from({length:Math.min(2,parts.length)},worker));
  const failure=results.find(r=>r.status==='rejected');if(failure)throw failure.reason;
- const natural=clips.reduce((sum,clip)=>sum+clip.length/2,0);
- const gaps=parts.slice(0,-1).map(p=>p.clause?0.13:p.paragraphEnd?0.54:0.32);
- const nominal=gaps.reduce((sum,g)=>sum+g,0)*rate;
- const scale=nominal && target?Math.min(1.45,Math.max(.8,(target*rate-natural)/nominal)):1;
+ const gaps=parts.slice(0,-1).map(p=>p.paragraphEnd?0.54:0.32);
  const chunks=[];
  for(let i=0;i<clips.length;i++){
   chunks.push(clips[i]);
-  if(i<gaps.length)chunks.push(new Uint8Array(2*Math.round(rate*gaps[i]*scale)));
+  if(i<gaps.length)chunks.push(new Uint8Array(2*Math.round(rate*gaps[i])));
  }
  const bytes=chunks.reduce((sum,c)=>sum+c.length,0);
  const header=new Uint8Array(44),v=new DataView(header.buffer),encoder=new TextEncoder();
