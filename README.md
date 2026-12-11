@@ -7,10 +7,8 @@ An English–Mandarin consecutive interpreting practice tool. Generate a speech 
 ## 在线使用
 
 - 正式地址（Vercel）：https://relay-interpreting-studio.vercel.app/
-- 备用地址（ChatGPT Sites）：https://aussy-interpret-studio.aussy0828.chatgpt.site/
-- GitHub Pages：https://ossie-w.github.io/relay-interpreting-studio/
 
-生成稿件、自然语音、评分和云端转写使用你自己的 DeepSeek API Key。浏览器直接连接 DeepSeek，输入提交后立即清除，不落盘、不上传。
+生成稿件、自然语音、评分和云端转写使用你自己的 DeepSeek API Key。浏览器直接连接 DeepSeek；API Key 仅保存在当前标签页内存，刷新或退出后清除，不写入项目或浏览器持久存储。
 
 ## 功能
 
@@ -21,6 +19,14 @@ An English–Mandarin consecutive interpreting practice tool. Generate a speech 
 - 视频长交传：粘贴字幕或文稿，AI 智能断句翻译，上传口译录音后逐句评分，可导出 Word 对照稿
 - 数字练习：按三位分组练习 thousand、million、billion、trillion 与中文万、亿的转换
 - 训练计划、历史记录、ZIP 备份与迁移、全站中英文切换
+
+## 2026-12-11 更新
+
+- v5 评分与评级、自评难度调节、短意义单元逐项依据
+- 中英文教师评语、实时准备状态、可选逐项参考译文
+- Word 导出紫色转写与 AI 失误加粗，定位失败可部分导出和重试
+- 智能分段、文稿讨论与刷新、扩展词汇导出
+- 连续语速滑块、历史记录右键删除和撤销
 
 ## 技术栈
 
@@ -43,8 +49,8 @@ node serve.mjs
 ## 部署
 
 - Vercel：`npx vercel deploy --prod`
-- ChatGPT Sites：项目标识保存在 `.openai/hosting.json`
-- GitHub Pages：`gh-pages` 分支包含 `dist/` 静态文件，在仓库 Settings → Pages 选择 `gh-pages` 分支即可
+- Vercel 是唯一推荐的正式入口；ChatGPT Sites 不再更新。
+- Git 推送自动部署保持关闭，发布时手动执行 Vercel 部署。
 
 ## 项目结构
 

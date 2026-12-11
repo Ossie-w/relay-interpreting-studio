@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+globalThis.window={relayT:k=>k,addEventListener(){}};
+const {translateBatch}=await import('../dist/learning.js');
+const {converse}=await import('../dist/video-conversation.js');
+const parts=['A year ago,','I was at a water park.','It was a hot day.'];
+const request=async()=>({json:async()=>({choices:[{message:{content:JSON.stringify({pairs:[{end:3,translation:'一年前，我在水上乐园。那天天气很热。'}]})}}]})});
+const pairs=await translateBatch(request,parts,'en','test');
+assert.equal(pairs.length,1);assert.equal(pairs[0].source,parts.join(' '));
+const current={dir:'en',pairs:parts.map(source=>({source,translation:'旧译文'}))};
+const result=await converse(async()=>({pairs:[{end:3,translation:'新译文'}]}),null,current,[],'请智能分段断句','test');
+assert.equal(result.pairs.length,1);assert.equal(current.pairs.length,3);
+await assert.rejects(converse(async()=>({pairs:[{end:2,translation:'遗漏'}]}),null,current,[],'智能分段','test'));
+console.log('PASS merged paragraphs, source preservation, chat regrouping, atomic omission rejection');

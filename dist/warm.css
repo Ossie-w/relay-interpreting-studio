@@ -126,3 +126,53 @@ dialog::backdrop{background:rgba(23,50,77,.35)}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* Fine playback adjustment, with a stable numeric readout and touch target. */
+.speedControl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0;width:100%;max-width:540px}
+.speedControl label{margin:0;flex:0 0 auto}
+.speedControl input[type="range"]{flex:1 1 140px;width:140px;min-width:100px;min-height:44px;padding:0;accent-color:#279dd4;cursor:pointer}
+.speedControl output{min-width:5ch;font-variant-numeric:tabular-nums;text-align:right}
+.speedControl button{min-height:44px;padding:6px 12px;white-space:nowrap}
+.speedControl input:focus-visible{outline:2px solid #279dd4;outline-offset:3px}
+@media(max-width:480px){.speedControl label{flex-basis:100%}}
+
+/* Comparison controls align with the two reading columns. */
+#work .pairsToolbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:16px 0 12px}
+#work .pairsToolbar button{font-size:14px;min-height:40px;padding:8px 14px}
+#pairsStatus{font-size:13px;color:var(--muted);line-height:1.5}
+#work .pairsHeader{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:var(--muted)}
+#work #pairs{padding:0;margin:0;list-style:none}
+#work #pairs li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow-wrap:anywhere}
+#videoChat{margin-top:18px}
+#videoChat article{padding:16px 0;border-top:1px solid var(--line)}
+#videoChat article h3{font-family:inherit;font-size:15px;font-weight:600;line-height:1.6;margin:0 0 8px;letter-spacing:normal;overflow-wrap:anywhere}
+#videoChat article p{font-family:inherit;font-size:14px;font-weight:400;line-height:1.75;margin:0;color:var(--muted);overflow-wrap:anywhere}
+#chatStatus{font-size:13px;line-height:1.6;margin:10px 0}
+#work #pairs .pairSource,#work #pairs li p{white-space:pre-wrap}
+.assessmentDifficulty{display:block;margin:20px 0;max-width:520px;font-size:14px;font-weight:600}
+.assessmentDifficulty select{display:block;width:100%;margin:8px 0;min-height:44px}
+.assessmentDifficulty small{display:block;font-size:12px;font-weight:400;line-height:1.6;color:var(--muted)}
+.verdict .unitHeading{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.verdict .unitSource{font-size:15px;font-weight:500;line-height:1.7}
+.verdict .evidenceLabel{font-size:12px;font-weight:600;color:var(--muted);margin-top:12px}
+.verdict .coverageFlag{color:#8a420f;background:#fff0df;border-radius:6px;padding:2px 7px}
+.verdict .evidenceFull{font-size:14px;font-weight:400;margin-top:6px}
+.verdict .evidenceFull summary{font-size:12px}
+.verdict blockquote{margin:8px 0 12px;padding-left:12px;border-left:2px solid #9ccce5;font-size:14px;line-height:1.7}
+.verdict .assessmentComment{color:#63408a;font-size:14px;line-height:1.75;margin:14px 0 0;padding:12px 14px;border-left:3px solid #9b7dbd;background:#f6f1fa;border-radius:0 8px 8px 0}
+.verdict .assessmentComment>span{display:block;font-size:12px;font-weight:700;margin-bottom:4px;letter-spacing:.02em}
+#work .exportMarkOption{display:flex;align-items:flex-start;gap:9px;margin:14px 0;font-size:14px;line-height:1.65;cursor:pointer}
+#work .exportMarkOption input[type="checkbox"]{display:inline-block;flex:0 0 auto;width:16px;height:16px;min-height:0;margin:3px 0 0;padding:0}
+#work .exportMarkOption span{display:block;min-width:0;flex:1}
+.verdict .assessmentComment{white-space:pre-line}
+.performanceSummary{margin:12px 0 18px}
+.performanceSummary h4{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px}
+.performanceSummary p{font-size:14px;line-height:1.8;margin:0 0 10px;overflow-wrap:anywhere}
+.performanceSummary summary{font-size:12px;margin-bottom:8px}
+.historyContextMenu{position:fixed;z-index:10000;background:white;border:1px solid #d5e2ed;border-radius:10px;padding:6px;box-shadow:0 8px 24px #16324f26;min-width:180px}
+.historyContextMenu[hidden]{display:none}
+.historyContextMenu button{width:100%;border:0;color:#a63333;text-align:left;font-size:14px}
+.historyUndo{position:fixed;bottom:20px;right:20px;z-index:10001;background:white;border:1px solid #d5e2ed;border-radius:10px;padding:10px 16px;box-shadow:0 8px 24px #16324f26;font-size:14px}
+.historyUndo button{margin-left:12px;font-size:13px}
+
+.breakdownHeading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px}.breakdownHeading h3{margin:0}.referenceToggle{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:500;margin:0}.referenceToggle input{width:auto;margin:0;flex:none}.unitReference{margin-top:18px}.unitReferenceText{color:#375e50;white-space:pre-wrap;margin:8px 0 18px}.referenceStatus:empty{display:none}

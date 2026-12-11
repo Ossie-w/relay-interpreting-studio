@@ -2,9 +2,9 @@
 
 ## Checkout and release
 - Latest user instruction (2026-11-29): local-first updates. Save changes locally and provide a running localhost preview for user debugging. Publish any public site only after explicit release instruction. Check deployment triggers before any GitHub push; backup authorization is not deployment authorization.
-- Development branch: `codex/deepseek-next`, based on `fe2cf85114123c4e4061ce57f222c2440a5d355e`.
+- Current development/release branch: `main`. 2026-12-11 release authorized explicitly by the user; see PROJECT_STATE.md for outcome.
 - Repository: https://github.com/Ossie-w/relay-interpreting-studio
-- Public site: https://aussy-interpret-studio.aussy0828.chatgpt.site/
+- Production site: https://relay-interpreting-studio.vercel.app/ . ChatGPT Sites is retired from updates as of 2026-12-11; existing site is not deleted.
 - Sites project: `appgprj_6aed8286052081919ce9796d8916d296`.
 - Buildless static application in `dist`, hosting manifest `.openai/hosting.json`.
 - Netlify is retired as of 2026-11-29. Do not deploy to it. Production: https://relay-interpreting-studio.vercel.app/ . Deploy Vercel manually only after explicit release instruction. Ordinary authorized updates previously synchronized Sites and GitHub; this branch is experimental, do not publish it automatically without establishing release intent.
@@ -40,3 +40,21 @@ Short consecutive practice supports topic, duration, direction, voice and model 
 
 ## Working convention
 Read current git status and code before changing anything. Use isolated development branch, retain user changes, run relevant tests, clearly distinguish local changes from published releases. Never silently relax evidence validation or award full credit to missing audits.
+
+## 2026-12-10 scoring and structure update
+- Implementation addendum: SCORING_V5_REVIEW.md (user v5 manual reviewed, not overwritten). New scoring-v5.js owns deterministic weighted aggregation, perceived-difficulty adjustment and rating. Existing rubric versions remain readable without recalculation.
+- Both Studio/Video and pending-history retries require selfDifficulty; preserve it in stored attempts and recovery keys. Content-only reports remain distinct from audio-inclusive totals. Full transcript alignment is retained; no sliding-window claim.
+- video-conversation.js supports source-preserving structural edits (title separation/line breaks), verified before atomic application. A no-op response must not claim source restructuring succeeded.
+
+## Short assessment units (2026-12-10)
+- assessment-units.js decouples scoring units from practice paragraphs. Store paragraphIndex on scored rows; Word comparison exports use paragraphEvidence instead of indexing score rows by practice paragraph.
+- Assessment revision v5-short-units-20261210 supersedes the earlier calibrated revision; old reports retain their original scores and only get expandable long excerpts.
+
+## Bilingual feedback (2026-12-10)
+- feedback-language.js prepares and validates bilingual explanation caches without changing scores/evidence. The cache key includes original explanation content. Both Video and history re-render on relay-language-change; old reports are upgraded on viewing with retry on failure.
+- Newly computed grades remain recoverable if bilingual localization fails. Localized strings are display-only; grading and error-highlight extraction retain original findings.
+
+## Per-unit reference translations (2026-12-11)
+- assessment-references.js binds optional reference visibility after each report render (Video and history). showReferences and row.reference persist with the report. Existing reports request only missing row translations, with explicit IDs and partial-result retention. No paragraph-to-row positional guessing.
+- New assessment responses may include row.reference; missing fields do not invalidate the grade, and can be generated when the learner enables the checkbox. Translation never changes grades or learner evidence.
+- Teacher overview is fully visible in paragraphs; third-person wording is required in generation and localization. Chinese display normalization preserves quoted examples.

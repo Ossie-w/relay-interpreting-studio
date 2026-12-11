@@ -21,7 +21,7 @@ try{
  await page.waitForFunction(()=>document.querySelector('#results').textContent.includes('检查结束'));
  assert.match(await page.locator('#results').textContent(),/网站示例音频：连接成功/);
  assert.match(await page.locator('#results').textContent(),/生成模型配置：请求失败/);
- await page.getByRole('link',{name:'打开内置练习',exact:true}).click();await page.locator('#offlineExercise').click();
- await page.waitForFunction(()=>document.querySelector('#sampleAudio')?.duration>0);
- console.log('First visit stays interactive without downloading models; diagnostics distinguish external failures; included practice works with external hosts blocked.');
+ await page.getByRole('link',{name:'打开内置练习',exact:true}).click();assert.equal(await page.locator('#offlineExercise').count(),0);
+
+ console.log('First visit stays interactive without downloading models; diagnostics distinguish external failures; history omits prepared examples.');
 }finally{await browser.close();server.kill()}

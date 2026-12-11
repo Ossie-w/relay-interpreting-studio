@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+globalThis.window={addEventListener(){}};
+const {prepareBilingualFeedback,hasBilingualFeedback,feedbackKey}=await import('../dist/feedback-language.js');
+const r={strength:'Good work',weakness:'An omission',suggestion:'Repeat details',score:73,rows:[{reason:'A detail is missing.',source:'Source',evidence:'转写',accuracy:1}],delivery:{reason:'No audio'}};
+let calls=0;const request=async(_,body)=>{calls++;const input=JSON.parse(body.messages[1].content);return {json:async()=>({choices:[{message:{content:JSON.stringify({items:input.items.map(x=>({id:x.id,text:'学习者应补充原文中的细节。'}))})}}]})}};
+await prepareBilingualFeedback(r,request);assert.ok(hasBilingualFeedback(r));assert.equal(r.score,73);assert.equal(r.rows[0].reason,'A detail is missing.');assert.equal(r.rows[0].evidence,'转写');const before=calls;await prepareBilingualFeedback(r,request);assert.equal(calls,before);
+r.rows[0].reason='Different finding.';assert.equal(hasBilingualFeedback(r),false);
+await assert.rejects(prepareBilingualFeedback(r,async()=>({json:async()=>({choices:[{message:{content:'{}'}}]})})));
+assert.ok(!hasBilingualFeedback(r));assert.equal(r.score,73);
+console.log('PASS language cache, scores and evidence unchanged, invalidated cache retains successful original-language entries');

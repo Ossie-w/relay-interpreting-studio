@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+globalThis.window={addEventListener(){},relayT:k=>k};
+const {prepareUnitReferences}=await import('../dist/assessment-references.js');
+const {learnerAddress,summaryBlock}=await import('../dist/assessment-report.js');
+const r={rows:[{source:'One.',reference:'一。'},{source:'Two.'},{source:'Three.'}],reference:'一。二。三。'};
+let requested=[];
+const request=async(_,body)=>{const input=JSON.parse(body.messages[1].content);requested.push(input.items.map(x=>x.id));return {json:async()=>({choices:[{message:{content:JSON.stringify({items:[{id:1,translation:'二。'}]})}}]})}};
+await assert.rejects(prepareUnitReferences(r,request));assert.equal(r.rows[1].reference,'二。');
+await prepareUnitReferences(r,async(_,body)=>{const input=JSON.parse(body.messages[1].content);requested.push(input.items.map(x=>x.id));return {json:async()=>({choices:[{message:{content:JSON.stringify({items:[{id:2,translation:'三。'}]})}}]})}});
+assert.deepEqual(requested,[[1,2],[2]]);assert.equal(r.rows[0].reference,'一。');
+assert.equal(learnerAddress('你保留了“你应该学习”的原意。你的表达准确。',true),'学习者保留了“你应该学习”的原意。学习者的表达准确。');
+assert.ok(!summaryBlock('表现准确。'.repeat(100),true,'优点').includes('<details>'));
+console.log('PASS unit reference alignment, partial recovery, existing reference preservation, learner address and full summary');

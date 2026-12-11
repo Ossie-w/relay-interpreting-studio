@@ -1,3 +1,4 @@
+globalThis.window={addEventListener(){},relayT:k=>k==='audit.incomplete'?'自动补查失败 {items}':k};
 import assert from 'node:assert/strict';
 import {completeAudit,parts} from '../dist/assessment-audit.js';
 const pairs=[{id:3,source:'specific source',learner:'specific target'},{id:7,source:'other source',learner:'other target'}];
@@ -21,14 +22,12 @@ await completeAudit([pairs[0]],async (p,feedback)=>{
  if(repair++) {assert.match(feedback[0].correction,/Previous quotes/);return {checks:[ok(3)]}}
  return {checks:[{...ok(3),missing:'not a quote'}]};
 });
-const {readFile}=await import('node:fs/promises');
-const code=(await readFile(new URL('../dist/assessment.js',import.meta.url),'utf8')).replace(/^import .*;\r?\n/gm,'');
-const {grade}=await import('data:text/javascript,'+encodeURIComponent('const parts='+parts.toString()+';const completeAudit='+completeAudit.toString()+';const exactQuote='+ (await import('../dist/assessment-audit.js')).exactQuote.toString()+';'+code));
+const {grade}=await import('../dist/assessment.js');
 const long='这是保留完整证据的长句'.repeat(30)+'。';
 let seen='';
 await grade(async (kind,body)=>{
  const input=JSON.parse(body.messages[1].content);
- if(input.pairs){seen=input.pairs[0].learner;return {json:async()=>({choices:[{message:{content:JSON.stringify({checks:[ok(1)]})}}]})}}
+ if(input.pairs){seen=input.pairs[0].learner;return {json:async()=>({choices:[{message:{content:JSON.stringify({checks:[{id:1,missingIds:[],accuracyIds:[],expressionIds:[],note:""}]})}}]})}}
  return {json:async()=>({choices:[{message:{content:JSON.stringify({rows:[{unit:1,coverage:2,accuracy:2,vocabulary:2,evidence:[1],reason:'准确'}],weakness:'练习',strength:'准确',suggestion:'继续',reference:'参考',bank:Array.from({length:5},()=>({source:'a',target:'甲'}))})}}]})};
 },{dir:'en',source:'Source.'},long,['Source.']);
 assert.equal(seen,long);

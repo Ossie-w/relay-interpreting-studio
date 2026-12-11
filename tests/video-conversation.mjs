@@ -1,3 +1,4 @@
+globalThis.window={relayT:k=>k==='video.rewriteFailed'?'原译文保留':k};
 import assert from 'node:assert/strict';
 import {converse} from '../dist/video-conversation.js';
 const current={dir:'en',pairs:Array.from({length:14},(_,i)=>({source:'Source '+i,translation:'旧译文 '+i,start:i,end:i+1}))};

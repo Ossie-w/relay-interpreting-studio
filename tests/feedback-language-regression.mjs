@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+globalThis.window={addEventListener(){},relayT:k=>k};globalThis.localStorage={getItem:()=> 'zh'};
+const {matchesFeedbackLanguage,feedbackKey,hasBilingualFeedback,prepareBilingualFeedback}=await import('../dist/feedback-language.js');
+const {renderAssessment}=await import('../dist/assessment-report.js');
+assert.equal(matchesFeedbackLanguage('The learner preserved the facts, but omitted a detail.','zh'),false);
+assert.equal(matchesFeedbackLanguage('遗漏了“completely himself”，应补译为“完全做自己”。','zh'),true);
+const r={id:'regression',title:'Title',score:null,contentScore:60,strength:'Original English strength',weakness:'Original English weakness',suggestion:'Original English suggestion',delivery:{reason:'No audio'},bank:[],rows:[{source:'source',evidence:'evidence',reason:'The learner preserved the facts.',coverage:1,accuracy:2,vocabulary:2}]};
+let html=renderAssessment(r);assert.ok(!html.includes('The learner preserved the facts.'));assert.ok(html.includes('中文评语尚未就绪'));
+r.feedbackLanguages={key:feedbackKey(r),en:{strength:'Good',weakness:'Omission',suggestion:'Repeat',reasons:['The learner preserved the facts.']},zh:{strength:'Good',weakness:'Omission',suggestion:'Repeat',reasons:['The learner preserved the facts.']}};
+assert.equal(hasBilingualFeedback(r),false);assert.ok(!renderAssessment(r).includes('The learner preserved the facts.'));
+console.log('PASS absent/invalid Chinese never displays English fallback; quoted English allowed');

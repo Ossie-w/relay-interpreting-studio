@@ -1,3 +1,4 @@
+globalThis.window={relayT:k=>k};
 import assert from 'node:assert/strict';
 import {recoverScore,scoreBatches} from '../dist/assessment-recovery.js';
 const status=()=>{},wait=async()=>{};

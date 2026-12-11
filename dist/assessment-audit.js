@@ -3,17 +3,18 @@ const t=k=>window.relayT?window.relayT(k):k;
 const explain=()=>{try{return localStorage.getItem('relay-lang')==='zh'?'中文说明':'English explanation'}catch{return 'English explanation'}};
 export function exactQuote(source, quote) {
  if (!quote.trim()) return '';
+ if(source.includes(quote.trim()))return quote.trim();
  const normalize = c => c.normalize('NFKC').toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
  let normalized='', positions=[];
  for(let i=0;i<source.length;i++) for(const c of normalize(source[i])) {
-  if(/\s/.test(c)) continue;
+  if(/[\p{P}\p{Z}\s]/u.test(c)) continue;
   normalized+=c; positions.push(i);
  }
- const needle=Array.from(quote.trim()).map(normalize).join('').replace(/\s/g,'');
+ const needle=Array.from(quote.trim()).map(normalize).join('').replace(/[\p{P}\p{Z}\s]/gu,'');
  const index=normalized.indexOf(needle);
  return index<0?null:source.slice(positions[index],positions[index+needle.length-1]+1);
 }
-export async function completeAudit(pairs, call) {
+export async function completeAudit(pairs, call, requireAccuracy=false) {
  pairs=pairs.map(p=>({...p,sourceParts:parts(p.source),learnerParts:parts(p.learner)}));
  const results = new Map();
  const errors = new Map();
@@ -26,11 +27,14 @@ export async function completeAudit(pairs, call) {
    const matches = group.length===1 && checks.length===1 ? checks : checks.filter(c => Number(c?.id) === pair.id);
    if (matches.length !== 1) continue;
    const c = {...matches[0],id:pair.id};
+   if(requireAccuracy&&!Array.isArray(c.accuracyIds)){errors.set(pair.id,'Return accuracyIds as an array (empty if no factual error).');continue;}
    if ('missingIds' in c || 'expressionIds' in c) {
     const valid=(ids,list)=>Array.isArray(ids)&&ids.every(id=>Number.isInteger(id)&&id>0&&id<=list.length);
-    if(!valid(c.missingIds,pair.sourceParts)||!valid(c.expressionIds,pair.learnerParts)||typeof c.note!=='string'||((c.missingIds.length||c.expressionIds.length)&&!c.note.trim())){
+    if(!valid(c.missingIds,pair.sourceParts)||!valid(c.expressionIds,pair.learnerParts)||typeof c.note!=='string'||((c.missingIds.length||c.expressionIds.length||c.accuracyIds?.length)&&!c.note.trim())){
      errors.set(pair.id,'Return missingIds and expressionIds as arrays of valid supplied part IDs, with a '+explain()+' in note for each finding. Empty arrays mean no issue.');continue;
     }
+    if(c.accuracyIds!==undefined&&!valid(c.accuracyIds,pair.learnerParts)){errors.set(pair.id,'Return valid accuracyIds.');continue;}
+    c.accuracy=c.accuracyIds?.length?pair.learnerParts[c.accuracyIds[0]-1].text:'';
     c.missing=c.missingIds.length?pair.sourceParts[c.missingIds[0]-1].text:'';
     c.expression=c.expressionIds.length?pair.learnerParts[c.expressionIds[0]-1].text:'';
    }

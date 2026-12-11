@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+globalThis.window={addEventListener(){}};
+const {feedbackKey,feedbackFailureMessage,hasBilingualFeedback}=await import('../dist/feedback-language.js');
+const {summaryBlock}=await import('../dist/assessment-report.js');
+const r={strength:'Good',weakness:'Missing',suggestion:'Practice',rows:[{reason:'A detail is missing.'}]};
+r.feedbackLanguages={key:feedbackKey(r),zh:{strength:'优点明确',weakness:'遗漏细节',suggestion:'继续练习',reasons:['遗漏一处细节。']},en:{strength:'Good',weakness:'',suggestion:'Practice',reasons:['A detail is missing.']}};
+assert.match(feedbackFailureMessage(r,'zh'),/英文尚缺：表现概览\/建议/);assert.ok(!feedbackFailureMessage(r,'zh').includes('条逐项'));
+r.feedbackLanguages.en.weakness='One omission';assert.ok(hasBilingualFeedback(r));assert.equal(feedbackFailureMessage(r,'zh'),'');
+const html=summaryBlock('遗漏多个信息点。'.repeat(100),true,'优先改进');assert.ok(!html.includes("<details>"));assert.ok((html.match(/<p>/g)||[]).length>3);assert.ok(!html.includes('undefined'));
+console.log('PASS summary-only missing status, complete status cleared, long overview paragraphs/full display');

@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {aggregate,rating,validDifficulty} from '../dist/scoring-v5.js';
+import {exactQuote} from '../dist/assessment-audit.js';
+const row={coverage:2,accuracy:2,vocabulary:2,weight:1,issues:[]};
+assert.equal(aggregate([row],'hard').contentScore,80);
+assert.equal(aggregate([row],'easy').contentScore,80);
+assert.equal(aggregate([{...row,coverage:0}]).contentScore,0);
+const half=aggregate([row,{...row,coverage:0}]);assert.ok(half.contentScore+20<75);
+assert.equal(rating(half.contentScore+20,{...half,score:half.contentScore+20}),'C');
+const awkward={...row,vocabulary:1,issues:['awkward_expression']};
+assert.ok(aggregate([awkward],'hard').contentScore>aggregate([awkward],'moderate').contentScore);
+assert.ok(aggregate([awkward],'easy').contentScore<aggregate([awkward],'moderate').contentScore);
+assert.equal(aggregate([{...awkward,accuracy:0,issues:['number_error']}],'hard').difficultyAdjustment,0);
+assert.equal(exactQuote('Hello, WORLD!','hello world'),'Hello, WORLD');
+assert.equal(validDifficulty('invented'),false);
+console.log('PASS v5 bounds, omission gate, difficulty calibration, factual guardrail, normalized actual quote');

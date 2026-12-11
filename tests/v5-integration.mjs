@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+globalThis.window={relayT:k=>k,addEventListener(){}};
+const {grade}=await import('../dist/assessment.js');
+let payloads=[];
+const request=async(op,body)=>{payloads.push(body);const input=JSON.parse(body.messages[1].content);const data=input.pairs?{checks:input.pairs.map(p=>({id:p.id,missingIds:[],accuracyIds:[],expressionIds:[],note:''}))}:{rows:[{unit:1,coverage:2,accuracy:2,vocabulary:2,evidence:[1],issues:[],quote:'hello world',reason:'Meaning preserved.'}],weakness:'Practice a longer talk.',strength:'Meaning preserved.',suggestion:'Repeat with a longer talk.',bank:[],reference:'Hello world.'};return {json:async()=>({choices:[{message:{content:JSON.stringify(data)}}]})}};
+const result=await grade(request,{dir:'en',source:'你好世界。',selfDifficulty:'hard'},'Hello, world!',['你好世界。']);
+assert.equal(result.contentScore,80);assert.equal(result.rubricVersion,'relay-level-5');assert.equal(result.rows[0].evidence,'Hello, world');assert.equal(result.bank.length,0);assert.equal(JSON.parse(payloads[0].messages[1].content).selfDifficulty,'hard');assert.equal(payloads.length,2);
+const {restructure}=await import('../dist/video-conversation.js');
+const current={pairs:[{source:'Title: Fun A year ago, I went swimming.',translation:'旧译文'}]};
+const split=await restructure(async()=>({pairs:[{source:'Title: Fun',translation:'标题：玩乐'},{source:'A year ago, I went swimming.',translation:'一年前，我去游泳。'}]}),null,current,'标题另起一行','test');assert.equal(split.pairs.length,2);assert.equal(current.pairs.length,1);
+await assert.rejects(restructure(async()=>({pairs:[{source:'Title: Fun',translation:'标题'}]}),null,current,'标题另起一行','test'));
+await assert.rejects(restructure(async()=>({pairs:current.pairs}),null,current,'标题另起一行','test'));
+console.log('PASS v5 grade pipeline, audit, short bank recovery, actual source split, omission/no-op rejection');
