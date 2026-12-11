@@ -188,3 +188,11 @@
 - 发布前16组相关Node测试和Chrome readiness冒烟测试通过；模拟Word实际下载及渲染检查已通过。未调用真实DeepSeek。
 - Vercel现有项目relay-interpreting-studio，输出dist，Git自动部署关闭；本次显式授权手动正式发布。GitHub仓库可见性保留public，用户仅询问private可行性。
 - 基线main/82efaae，发布结果待完成后追加。GitHub连接器只有读权限，使用本机Git凭据；首次fetch网络重置，正在重试。
+
+## 2026-12-11 发布结果与课程提交
+- GitHub main最终功能提交df0689b已推送。Vercel生产部署dpl_5voVmrEnQZkD95cuGiahuKsfPoJP为READY；正式域名https://relay-interpreting-studio.vercel.app/经未登录Chrome验证HTTP200、页面正常及20261211exportfix版本标识。
+- 老师邮件明确要求GitHub Pages链接，已将同一dist树快进发布至已有gh-pages分支，提交d1836a033514ef995e28dbf2a9199e4fabaddffc。Pages站点HTTP200，发布刷新仍在验证。
+- https://cutra-trans-tech.vercel.app/submit 要求10位学号登录并选择英文名；截止2026-12-11 23:59:59香港时间。未代用户登录或提交。用户明确选择自行邀请snowlet和nova-abbott，未发送任何邀请。
+- 仓库保持public；考虑老师克隆与GitHub Pages免费公开托管，建议评分完成后再考虑private。Sites不再更新，未删除旧站。
+- 首次Git提交因缺少作者信息失败，后以本次GitHub用户名及隐私noreply地址完成，未修改全局设置。Git直连及Vercel首次上传网络失败，经本机代理重试成功。
+- 最终验证：GitHub Pages https://ossie-w.github.io/relay-interpreting-studio/ 返回HTTP200并包含20261211exportfix，已更新完成；Vercel同样为最新版本。README保留Vercel正式入口并列出课程作业GitHub Pages入口。

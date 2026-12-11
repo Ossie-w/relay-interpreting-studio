@@ -7,6 +7,7 @@ An English–Mandarin consecutive interpreting practice tool. Generate a speech 
 ## 在线使用
 
 - 正式地址（Vercel）：https://relay-interpreting-studio.vercel.app/
+- 课程作业演示（GitHub Pages）：https://ossie-w.github.io/relay-interpreting-studio/
 
 生成稿件、自然语音、评分和云端转写使用你自己的 DeepSeek API Key。浏览器直接连接 DeepSeek；API Key 仅保存在当前标签页内存，刷新或退出后清除，不写入项目或浏览器持久存储。
 
