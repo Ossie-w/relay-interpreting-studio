@@ -1,3 +1,4 @@
+import {recentInsightInput,analyzeInsights,insightError} from './recent-insights.js';
 import {parseSubtitles,subtitleText,cueBatches,translateCues} from './subtitles.js';
 import {withDeepSeek} from './deepseek-access.js';
 import {transcribeRecording} from './transcription.js?v=20261113c';
@@ -106,19 +107,33 @@ export function setupVideo(settings,open){
   }catch(error){status.textContent=error.message}finally{button.disabled=false}
  };
 }
+const insightJobs=new Map();
 export function setupInsights(records){
- const recent=records.filter(r=>!r.fixture&&r.rubricVersion&&r.rows?.length).slice(0,10);
- const box=document.createElement('article');box.className='card';box.innerHTML='<h2>'+t('insights.title')+'</h2><p></p><button>'+t('insights.analyze')+'</button><div id="insightResult" role="status"></div>';
- el('history').prepend(box);const button=box.querySelector('button'),output=box.querySelector('#insightResult');
- box.querySelector('p').textContent=recent.length>=2?t('insights.ready').replace('{n}',recent.length):t('insights.empty');
- button.disabled=recent.length<2;
- button.onclick=async()=>{
-  button.disabled=true;output.textContent=t('insights.working');
-  try{
-   const input=recent.map(r=>({date:r.date,dir:r.dir,level:r.difficulty,weakness:r.weakness,notes:r.rows.filter(x=>x.coverage<2||x.accuracy<2||x.vocabulary<2).slice(0,5).map(x=>x.reason)}));
-   const result=await withDeepSeek(t('api.insights'),request=>ask(request,t('insights.prompt'),input));
-   if(typeof result.feedback!=='string'||!result.feedback.trim())throw Error(t('insights.noResult'));output.textContent=result.feedback;
-  }catch(error){output.textContent=error.message}finally{button.disabled=false}
+ const input=recentInsightInput(records),lang=localStorage.getItem('relay-lang')==='zh'?'zh':'en',zh=lang==='zh',key=JSON.stringify(['insights-v2',lang,input]);
+ const box=document.createElement('article');box.className='card';box.innerHTML='<h2>'+t('insights.title')+'</h2><p></p><button>'+t('insights.analyze')+'</button><p class="insightStatus" role="status" aria-live="polite"></p><div id="insightResult"></div>';
+ el('history').prepend(box);const button=box.querySelector('button'),output=box.querySelector('#insightResult'),status=box.querySelector('.insightStatus');
+ output.style.whiteSpace='pre-wrap';output.style.lineHeight='1.8';
+ box.querySelector('p').textContent=input.length>=2?t('insights.ready').replace('{n}',input.length):t('insights.empty');button.disabled=input.length<2;
+ try{const cached=JSON.parse(localStorage.getItem('relay-insights-v2')||'null');if(cached?.key===key&&typeof cached.feedback==='string')output.textContent=cached.feedback;}catch{}
+ const showProgress=attempt=>{status.textContent=attempt?(zh?'暂未完成，正在自动重试（'+attempt+'/2）…':'Retrying ('+attempt+'/2)…'):t('insights.working');};
+ async function follow(job){
+  button.disabled=true;showProgress(job.attempt);
+  const listener=attempt=>{if(box.isConnected)showProgress(attempt)};job.listeners.add(listener);
+  try{const feedback=await job.promise;if(box.isConnected){output.textContent=feedback;status.textContent=zh?'分析已完成。':'Analysis complete.';if(job.storageFailed)status.textContent+=zh?' 浏览器未能保存本次结果。':' Could not save this result in the browser.';}}
+  catch(error){if(box.isConnected)status.textContent=insightError(error,zh);}
+  finally{job.listeners.delete(listener);if(box.isConnected)button.disabled=input.length<2;}
+ }
+ button.onclick=()=>{
+  if(insightJobs.has(key))return follow(insightJobs.get(key));
+  const job={attempt:0,listeners:new Set()};insightJobs.set(key,job);
+  job.promise=Promise.resolve().then(()=>analyzeInsights(input,lang,(instruction,data)=>{
+   const controller=new AbortController();let timer,timedOut=false;
+   return withDeepSeek(t('api.insights'),async request=>{timer=setTimeout(()=>{timedOut=true;controller.abort()},90000);return ask(request,instruction,data)},controller)
+    .catch(error=>{if(timedOut)throw Error('Insights timeout');throw error}).finally(()=>clearTimeout(timer));
+  },attempt=>{job.attempt=attempt;for(const listener of job.listeners)listener(attempt)})).then(feedback=>{
+   try{localStorage.setItem('relay-insights-v2',JSON.stringify({key,feedback}))}catch{job.storageFailed=true}return feedback;
+  }).finally(()=>insightJobs.delete(key));
+  follow(job);
  };
+ if(insightJobs.has(key))follow(insightJobs.get(key));
 }
-
