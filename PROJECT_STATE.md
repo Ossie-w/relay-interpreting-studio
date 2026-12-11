@@ -207,3 +207,5 @@
 ## 2026-12-11 近期记录修复发布
 - 用户明确授权同步GitHub、Vercel和GitHub Pages。发布前确认main与origin/main一致，相关三组Node测试及Chrome连续失败恢复/刷新缓存模拟测试通过。
 - 发布入口版本20261211insights，包含recent-insights.js及其回归测试；未使用真实用户数据或真实DeepSeek请求。发布结果验证后追加。
+- 发布完成：main功能提交dbdf0ca8ca85a9544c30d143132214156b322970；gh-pages为cf0c191fff7758aa2c2f325a639adc27566b6976。Vercel生产部署dpl_8nTzSjgZQRCh5MF6goHBKfBMDbLF状态READY，正式域名保持不变。
+- 未登录Chrome验证Vercel和GitHub Pages均HTTP200，历史记录页面正常加载，入口含20261211insights；learning.js/recent-insights.js下载后统一CRLF/LF计算SHA256均与发布代码一致。无真实DeepSeek调用。老师继续使用原有链接即可。
