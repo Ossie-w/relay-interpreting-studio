@@ -196,3 +196,14 @@
 - 仓库保持public；考虑老师克隆与GitHub Pages免费公开托管，建议评分完成后再考虑private。Sites不再更新，未删除旧站。
 - 首次Git提交因缺少作者信息失败，后以本次GitHub用户名及隐私noreply地址完成，未修改全局设置。Git直连及Vercel首次上传网络失败，经本机代理重试成功。
 - 最终验证：GitHub Pages https://ossie-w.github.io/relay-interpreting-studio/ 返回HTTP200并包含20261211exportfix，已更新完成；Vercel同样为最新版本。README保留Vercel正式入口并列出课程作业GitHub Pages入口。
+
+## 2026-12-11 近期记录分析可靠性修复（发布后本地修改）
+- 用户报告Chrome分析近期记录连续失败三次。检查发现旧setupInsights为单次请求，未限制输入长度、无超时/重试、无结果缓存；未获取真实失败响应，因此不认定其三次故障具体原因。
+- recent-insights.js：按日期选择最近6次有效评分，限制摘要及逐项评语长度，发送自评难度；提示区分重复评分与真实进步，输出短段落。网络/格式故障最多重试2次，认证、余额、取消不重试。
+- learning.js：每次请求90秒上限（开始于密钥确认之后），明确进度与分类错误；已有结果不被重试过程覆盖；同一输入/语言共享进行中的任务，成功结果按输入与语言键缓存，刷新可恢复。存储失败不伪装成分析失败。
+- node tests/recent-insights.mjs、tests/v5-integration.mjs、tests/feedback-recovery-v2.mjs通过。Chrome模拟503→空feedback→成功，验证三次请求、按钮恢复、刷新缓存且不重新请求通过。未使用真实密钥、真实记录或真实DeepSeek请求。
+- 当前main基线94bccb9；本次修改未提交未部署，线上仍是此前已发布版本。入口版本20261211insights。用户可先刷新localhost检查。
+
+## 2026-12-11 近期记录修复发布
+- 用户明确授权同步GitHub、Vercel和GitHub Pages。发布前确认main与origin/main一致，相关三组Node测试及Chrome连续失败恢复/刷新缓存模拟测试通过。
+- 发布入口版本20261211insights，包含recent-insights.js及其回归测试；未使用真实用户数据或真实DeepSeek请求。发布结果验证后追加。
