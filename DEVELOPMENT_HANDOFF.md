@@ -58,3 +58,6 @@ Read current git status and code before changing anything. Use isolated developm
 - assessment-references.js binds optional reference visibility after each report render (Video and history). showReferences and row.reference persist with the report. Existing reports request only missing row translations, with explicit IDs and partial-result retention. No paragraph-to-row positional guessing.
 - New assessment responses may include row.reference; missing fields do not invalidate the grade, and can be generated when the learner enables the checkbox. Translation never changes grades or learner evidence.
 - Teacher overview is fully visible in paragraphs; third-person wording is required in generation and localization. Chinese display normalization preserves quoted examples.
+
+## Desktop dictionary beta
+The beta/dictionary worktree adds the #lex route and desktop study overlays. The lexicon worker reads prebuilt compressed data and user packs, with IndexedDB isolated per origin. The optional api/notion.mjs function requires server-side OAuth configuration. The static deployment remains usable without it. See DICTIONARY.md for build inputs, tests, limits and restore instructions. Keep the existing production domains and gh-pages unchanged until explicit release approval.

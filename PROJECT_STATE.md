@@ -209,3 +209,9 @@
 - 发布入口版本20261211insights，包含recent-insights.js及其回归测试；未使用真实用户数据或真实DeepSeek请求。发布结果验证后追加。
 - 发布完成：main功能提交dbdf0ca8ca85a9544c30d143132214156b322970；gh-pages为cf0c191fff7758aa2c2f325a639adc27566b6976。Vercel生产部署dpl_8nTzSjgZQRCh5MF6goHBKfBMDbLF状态READY，正式域名保持不变。
 - 未登录Chrome验证Vercel和GitHub Pages均HTTP200，历史记录页面正常加载，入口含20261211insights；learning.js/recent-insights.js下载后统一CRLF/LF计算SHA256均与发布代码一致。无真实DeepSeek调用。老师继续使用原有链接即可。
+
+## 2026-12-29 电脑端词典预览
+- beta/dictionary 独立 worktree，稳定标签 stable/pre-dictionary 固定在 5b374fa，main / gh-pages / 正式 Vercel 均未更新。
+- 功能提交 6855425。预览 https://relay-interpreting-studio-8qnfxk8ug-ossie-w.vercel.app/#lex，dpl_aucwq6s9PZkmUrWrqxtAFE4UfuHi 为 READY，保留 Vercel 登录保护。验证工具新增的自动化访问凭据已撤销并复核。使用、数据备份及集成配置见 DICTIONARY.md。
+- 本地 Chrome tests/dictionary.mjs、readiness.mjs 通过。Node tests/lex-integrations.mjs、assessment-references.mjs、video-conversation.mjs 通过。合成 MDX/MDD、模拟 DeepSeek 与 Notion。未调用真实付费模型或用户笔记应用。英汉单索引预热后 100 次查询 P95 约 0.2 ms，不含加载、悬停和绘制。
+- tests/video-draft.mjs:6、tests/browser.mjs:45 在基线和测试分支都超时。下一步检查旧语言断言与 examplesDir 选择器。实际商业词库、打印样式及外部账号待联调。提交本记录后无计划外文件。
