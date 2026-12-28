@@ -1,5 +1,5 @@
 // The worker holds searchable indexes, never imported page markup.
-const indexes=new Map()
+const indexes=new Map(),phrases=new Map()
 let difficulty='大学英语', known=[],always=[]
 const basic=new Set('a an the there am is was are were has have had being been be for but if it its we he she they i you me my their hers them to and or of do did does this these those that can could not would should shall will must may might some any from on at by with in into out as so such very up down more too which why when how who what where our us your his her no yes'.split(' ').concat([...'的一了是在我他她们和于着到为有这那与或而也都从以对及将把被就个来去要能会可以']))
 const normalize=s=>s.trim().toLowerCase().replaceAll('’',"'").replace(/\s+/g,' ')
@@ -13,6 +13,15 @@ function install(name,rows){
  for(const k of [forms,aliases].filter(Boolean).join('|').split('|'))if(k)add(k)
  }
  indexes.set(name,idx)
+ if(name==='搭配'){
+ phrases.clear()
+ for(const [s,r] of idx)for(const w of s.split(' ')){
+ if(w.length<3)continue
+ if(!phrases.has(w))phrases.set(w,[])
+ const group=phrases.get(w)
+ if(group.length<8)group.push(r)
+ }
+ }
 }
 const test=[
  ['impose','征收；施加；强制实行','to introduce a rule or charge','ɪmˈpəʊz','imposed|imposed',0,'levy, enforce','imposes|imposing'],
@@ -42,7 +51,7 @@ function lookup({before='',after='',query,force,order,custom}){
  }
  const hits=[]
  for(const [raw,back] of candidates.sort((a,b)=>b[0].length-a[0].length)){
- const key=normalize(raw),sources=[]
+ const key=normalize(raw),sources=[];if(!query&&/\s/.test(key)&&/^(?:a|an|the) /.test(key)&&key.split(' ').length===2)continue
  for(const name of order){
  const idx=indexes.get(name)
  let row=idx?.get(key)
@@ -66,19 +75,17 @@ onmessage=async({data})=>{
  try{
  let result
  if(op==='load'){
- const r=await fetch('./lex-data/'+name+'.gz')
+ const url='./lex-data/'+name+'.gz?v=1'
+ const cache=await self.caches?.open('relay-lex-1').catch(()=>null)
+ let r=await cache?.match(url)
+ if(!r){r=await fetch(url);if(r.ok&&cache)cache.put(url,r.clone()).catch(()=>{})}
  if(!r.ok)throw Error(name)
  const rows=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json()
  install(name,rows);result=rows.length
  }else if(op==='phrases'){
- const terms=[]
- for(const term of indexes.get('搭配')?.keys()||[]){
- if((' '+term+' ').includes(' '+normalize(data.word)+' '))terms.push(term+'  '+indexes.get('搭配').get(term)[1].split('\n')[0])
- if(terms.length===8)break
- }
- result=terms.join('\n')
+ result=(phrases.get(normalize(data.word))||[]).map(r=>r[0]+'  '+r[1].split('\n')[0]).join('\n')
  }else if(op==='install')install(name,data.rows)
- else if(op==='remove')indexes.delete(name)
+ else if(op==='remove'){indexes.delete(name);if(name==='搭配')phrases.clear()}
  else if(op==='prefs')({known,always,difficulty}=data)
  else if(op==='import'){const {parse}=await import('./lex-import.js');result=await parse(data.files)}
  else result=lookup(data)
