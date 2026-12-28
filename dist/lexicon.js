@@ -4,7 +4,7 @@ let difficulty='大学英语', known=[],always=[]
 const basic=new Set('a an the there am is was are were has have had being been be for but if it its we he she they i you me my their hers them to and or of do did does this these those that can could not would should shall will must may might some any from on at by with in into out as so such very up down more too which why when how who what where our us your his her no yes'.split(' ').concat([...'的一了是在我他她们和于着到为有这那与或而也都从以对及将把被就个来去要能会可以']))
 const normalize=s=>s.trim().toLowerCase().replaceAll('’',"'").replace(/\s+/g,' ')
 function install(name,rows){
- const idx=new Map()
+ const idx=new Map();for(const r of rows)idx.set(normalize(r[0]),r)
  for(const row of rows){
  const [word,zh,en,ipa,forms,rank,syn,aliases]=row
  if(!word) continue
@@ -16,7 +16,7 @@ function install(name,rows){
 }
 const test=[
  ['impose','征收；施加；强制实行','to introduce a rule or charge','ɪmˈpəʊz','imposed|imposed',0,'levy, enforce','imposes|imposing'],
- ['would rather','宁愿'],['take into account','考虑到'],['in light of','鉴于'],['addresS'.toLowerCase(),'处理；致辞；地址','','əˈdres','addressed|addressed',0,'tackle, deal with','addresses|addressing'],
+ ['would rather','宁愿'],['take into account','考虑到'],['in light of','鉴于'],['address','处理；致辞；地址','','əˈdres','addressed|addressed',0,'tackle, deal with','addresses|addressing'],
  ['impose tariffs','征收关税','','','',0,'','imposed tariffs|imposing tariffs'],
  ['mitigate','缓解；减轻','to make less severe','ˈmɪtɪɡeɪt','mitigated|mitigated',0,'alleviate, ease','mitigating|mitigates'],
  ['绿色低碳转型','green and low-carbon transition'],['碳排放交易','carbon emissions trading'],['扩大内需','expand domestic demand'],['低碳','low-carbon'],
@@ -70,6 +70,13 @@ onmessage=async({data})=>{
  if(!r.ok)throw Error(name)
  const rows=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json()
  install(name,rows);result=rows.length
+ }else if(op==='phrases'){
+ const terms=[]
+ for(const term of indexes.get('搭配')?.keys()||[]){
+ if((' '+term+' ').includes(' '+normalize(data.word)+' '))terms.push(term+'  '+indexes.get('搭配').get(term)[1].split('\n')[0])
+ if(terms.length===8)break
+ }
+ result=terms.join('\n')
  }else if(op==='install')install(name,data.rows)
  else if(op==='remove')indexes.delete(name)
  else if(op==='prefs')({known,always,difficulty}=data)

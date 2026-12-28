@@ -1,0 +1,59 @@
+.lx{--ink:#163754;--line:#d6e4ef;--paper:#fff;--blue:#146194;color:var(--ink);font:15px/1.55 Inter,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere;text-align:left}
+.lx:empty,.lx[hidden],#lexNav[hidden]{display:none!important}
+.lx button,.lx input,.lx select,.lx textarea{min-width:0;max-width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font:inherit;padding:8px 11px;height:auto;box-shadow:none;letter-spacing:0;margin:0;text-transform:none}
+.lx button{cursor:pointer;font-size:14px;font-weight:600;line-height:1.4;width:auto;min-height:0;transition:background .13s}
+.lx button:hover,.lx button.on,.lx .chosen,.lx button:focus-visible{background:#dff3ff;color:#075986;border-color:#94cdea}
+.lx button.on:hover{background:#c9ebff}
+.lx input[type=checkbox]{width:16px;height:16px;flex:none;accent-color:#1179b6}
+.lx input[type=color]{height:44px}
+.lx input:not([type=checkbox]){flex:1}
+.lx-row,.lx-item{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0}
+.lx-row h2,.lx-row strong,.lx-item>b{flex:1;margin:0}
+.lx small,.lx-sub{font-size:13px;color:#536c82}
+.lx-toggle{margin-right:8px;white-space:nowrap}
+.lx-toggle button{font-size:13px;padding:7px 10px}
+.lx-tabs{border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:20px}
+.lx-tabs button:not(.on){border-color:transparent;background:transparent}
+.lx-tabs button:hover{color:#11639d}
+.lx-grid,.lx-flash{margin:16px 0;display:grid;background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;grid-template-columns:196px minmax(200px,1fr) minmax(280px,1.4fr)}
+.lx-grid.wide{grid-template-columns:196px 1fr}
+.lx-grid aside{background:#f2f9fd;padding:14px}
+.lx-grid aside button{display:block;text-align:left;width:100%;border:0;background:transparent;margin:2px 0}
+.lx-grid>div{padding:20px;max-height:68vh;overflow:auto}
+.lx-grid .lx-scroll{border-right:1px solid var(--line);padding:8px}
+.lx-grid .lx-empty{grid-column:2/-1;align-self:center;text-align:center}
+.lx-demo{font:21px/1.65 Georgia,serif;margin:26px 0}
+.lx-item{border-bottom:1px solid #e7eff5;margin:0;padding:9px}
+.lx-item input+button{border:0;flex:1;text-align:left;background:transparent}
+.lx-item button span{display:block;font-weight:400;font-size:13px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:#486579}
+.wide .lx-item input+button{display:grid;grid-template-columns:35% 65%}
+.lx-head,.lx-flash h2{font:600 27px/1.15 Georgia,"Songti SC",serif;letter-spacing:-.6px}
+.lx-info article,.lx-drawer article{padding:14px 0;border-top:1px solid var(--line)}
+.lx article p,.lx-info p,.lx-analysis,.lx-def,.lx blockquote{white-space:pre-line;margin:8px 0}
+.lx blockquote{padding:14px;background:#fff7da;border-left:3px solid #ebbc46}
+.lx-flash{display:block;text-align:center;padding:70px 10%}
+.lx-flash h2{margin:48px 0;font-size:36px}
+.lx-pop,.lx-dock,.lx-drawer,.lx-toast,.lx-modal{position:fixed;z-index:20020;background:white;border:1px solid #c4d8e8;border-radius:17px;padding:16px;box-shadow:0 16px 52px #16375424,0 2px 5px #1438520a;box-sizing:border-box}
+.lx-pop{width:min(410px,94vw);max-height:74vh;overflow:auto;overscroll-behavior:contain;background:#fffefa}
+.lx-pop .lx-row{margin:4px 0}
+.lx-pop button,.lx-inline button{font-size:13px;padding:6px 8px;background:transparent}
+.lx-pop .lx-star{font-size:23px;border:0;color:#ad6904;padding:0 4px}
+.lx-def{font:17px/1.6 Georgia,"Microsoft Yahei",serif;padding:9px 0;max-height:22vh;overflow:auto}
+.lx-analysis:not(:empty){border-top:1px solid var(--line);padding-top:10px}
+.lx-dock{right:14px;top:35%;width:55px;display:grid;gap:5px;padding:6px}
+.lx-dock button{font-size:19px;padding:6px 0;border:0}
+.lx-dock button:first-child{cursor:move;touch-action:none}
+.lx-drawer{right:0;top:0;width:min(450px,90vw);height:100vh;overflow:auto;border-radius:18px 0 0 18px}
+.lx-toast{bottom:24px;left:50%;transform:translateX(-50%);z-index:20050;background:#143754;color:white;padding:10px 16px}
+.lx-toast button{margin-left:10px}
+.lx-inline{display:inline-flex;gap:6px;align-items:center;margin-left:10px}
+dialog.lx-modal{width:min(560px,92vw);max-height:85vh;overflow:auto;margin:auto;padding:24px}
+.lx-modal label,.lx-modal textarea,.lx-modal fieldset{display:block;margin:10px 0}
+.lx-modal fieldset{border:1px solid var(--line);border-radius:12px}
+.lx-modal textarea,.lx-modal input:not([type=checkbox],[type=color]){width:100%}
+.lx-modal::backdrop{background:#142c4540}
+::highlight(lx-saved){background:#c0efd9}
+::highlight(lx-current){background:var(--lx-marker,#ffe476);color:#172b3d}
+#session ::selection,#report ::selection,#pairs ::selection{background:#aedaff}
+@media(max-width:1020px){.lx-grid{grid-template-columns:150px 1fr}.lx-grid .lx-info{grid-column:1/-1;border-top:1px solid var(--line)}.lx-toggle button{padding:5px;font-size:12px}}
+@media(max-width:760px){.lx-toggle,#lexNav,.lx-dock{display:none!important}}

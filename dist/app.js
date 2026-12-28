@@ -172,11 +172,12 @@ function applyTheme(){const day=localStorage.getItem('relay-theme')==='day';docu
 [$('modeSwitch'),$('modeSwitchTop')].forEach(el=>{if(el)el.onclick=()=>{const day=!document.body.classList.contains('day');localStorage.setItem('relay-theme',day?'day':'night');applyTheme()}});
 function updateGarden(){const g=$('garden'),p=$('gardenPoints');if(!g)return;g.hidden=(location.hash.slice(1)||'home')!=='home';if(p){const pts=Math.floor(records.reduce((n,r)=>n+(r.listenSeconds||0)+(r.recordSeconds||0),0));p.textContent=pts+' pts';}}
 applyTheme();
+window.relayRecording=()=>!!recorder&&recorder.state!=="inactive";
 function route(){
- const route=["studio","plan","history","video","numbers"].includes(location.hash.slice(1))?location.hash.slice(1):"studio";
- for(const name of ["studio","plan","history","video","numbers"])$(name).hidden=name!==route;
+ const route=["studio","plan","history","video","numbers","lex"].includes(location.hash.slice(1))?location.hash.slice(1):"studio";
+ for(const name of ["studio","plan","history","video","numbers","lex"])$(name).hidden=name!==route;
  document.querySelectorAll("nav a").forEach(a=>{a.classList.toggle("active",a.hash==="#"+route);if(a.classList.contains("active"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- $("title").textContent=t("title."+route);
+ $("title").textContent=route==="lex"?(uiLang==="zh"?"生词本":"Vocabulary"):t("title."+route);
  records=read("history",[]);if(route==="plan")planView();if(route==="history")historyView();if(route==="numbers"&&window.renderNumbers)window.renderNumbers();if(route==="video"&&window.renderVideo)window.renderVideo();dashboard();updateGarden();
 }
 window.addEventListener("hashchange",()=>{if(recorder && recorder.state!=="inactive")finishRecording();stopSpeech();route()});
