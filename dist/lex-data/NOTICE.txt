@@ -1,0 +1,7 @@
+英汉 and 搭配: filtered and reformatted from ECDICT, MIT (ECDICT-LICENSE.txt)
+https://github.com/skywind3000/ECDICT
+汉英: CC-CEDICT published by MDBG and contributors. Simplified/traditional entries grouped, gloss separators changed.
+https://www.mdbg.net/chinese/dictionary?page=cc-cedict
+CEDICT - Copyright (C) 1997, 1998 Paul Andrew Denisowski
+The adapted 汉英 database is shared under CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+WordNet: derived from Princeton WordNet via wordnet-db@3.1.14, grouped glosses and synonyms. See WordNet-LICENSE.txt.
